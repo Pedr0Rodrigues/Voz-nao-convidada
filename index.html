@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>A Voz Não Convidada</title>
+<meta name="claude:search" content="RPG de texto em português para celular, com mitologia grega na América moderna. Você cria um semideus, passa pela seleção na fogueira, escolhe dois companheiros e cruza o país em três noites. Tem d20, combate por turnos, poderes que evoluem, itens, loja, ferimentos, vários finais, música e efeitos. Visual noturno em vinho e bronze esverdeado. Livro-jogo, aventura interativa.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;1,400&family=Alegreya+Sans:wght@400;700&family=Marcellus&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1c0f15;--pan:#2b1820;--lin:#573542;--ink:#f6ebe6;--sub:#cdb3b4;--bz:#6fd0b8;--fogo:#ff8559;--fs:18px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--ink);font:var(--fs)/1.6 Alegreya,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+button,input,textarea{font:700 17px/1.3 "Alegreya Sans",system-ui,sans-serif;color:inherit}
+button{cursor:pointer;min-height:46px;border:1px solid var(--lin);background:var(--pan);border-radius:6px;padding:10px 14px;touch-action:manipulation}
+button:active{background:#40252f}button:disabled{opacity:.42;cursor:default}
+:focus-visible{outline:3px solid var(--bz);outline-offset:2px}
+small,.s{font:15px/1.4 "Alegreya Sans",system-ui,sans-serif;color:var(--sub)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#topo{position:sticky;top:0;z-index:5;background:#140a0f;display:flex;gap:4px;align-items:center;padding:4px 8px;padding-top:max(4px,env(safe-area-inset-top,0px))}
+#topo b{flex:1;font:400 16px/1.2 Marcellus,serif;padding-left:8px}
+#topo button{border:0;background:none;padding:8px 9px;font-size:16px;color:var(--bz)}
+#arte{display:block;width:100%;height:clamp(120px,26vh,240px)}
+#palco{max-width:680px;margin:0 auto;padding:22px 18px 110px}
+#palco h2{font-size:clamp(27px,7.5vw,38px);margin-bottom:14px}
+#palco p{margin:0 0 1em}
+.ops{display:grid;gap:10px;margin-top:22px}
+.ops button{text-align:left;display:block;width:100%}
+.ops button small{display:block;margin-top:3px;font-weight:400}
+.ops .bz{background:#1d4a43;border-color:#3b8877}.ops .bz small{color:#c5eadf}
+.ops .fg{background:#5a2519;border-color:#a34c33}.ops .fg small{color:#ffd3c2}
+.not{font:16px/1.4 "Alegreya Sans",sans-serif;color:var(--bz);margin:0 0 14px;padding:0;list-style:none}
+.not .r{color:#ffb091}
+#barra{position:fixed;inset:auto 0 0;background:#140a0f;padding:8px 16px max(10px,env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font:15px/1.2 "Alegreya Sans",sans-serif;z-index:4}
+.bar{height:8px;border-radius:4px;background:#4a2f39;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--c);transition:width .3s}
+dialog{background:var(--pan);color:var(--ink);border:1px solid var(--lin);border-radius:10px;padding:20px 18px;width:min(620px,94vw);max-height:88vh;overflow:auto}
+dialog::backdrop{background:#0b0508d9}
+dialog h3{font-size:25px;margin:0 0 10px}dialog h4{font:700 18px "Alegreya Sans",sans-serif;color:var(--bz);margin:18px 0 6px}
+dialog p{margin:0 0 .6em}
+.lin{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:9px 0;border-top:1px solid var(--lin)}
+.lin>div{flex:1}.lin button{flex:none}
+.at{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center;font:15px "Alegreya Sans",sans-serif}
+.at b{display:block;font:400 30px/1.1 Marcellus,serif}
+#dado{text-align:center}#dado .d{font:400 84px/1 Marcellus,serif;margin:14px 0 6px;color:var(--ink)}
+#dado.ok .d,#dado.ok h3{color:var(--bz)}#dado.no .d,#dado.no h3{color:var(--fogo)}
+.ini{background:var(--pan);border:1px solid var(--lin);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.ini h2{margin-bottom:6px!important}
+.log{font-size:17px;line-height:1.45;margin:0 0 6px}.log p{margin:0 0 .45em!important}
+.ac{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ac button{text-align:left}.ac small{display:block;font-weight:400}
+.car{border:1px solid var(--lin);border-radius:8px;padding:12px 14px;margin-bottom:10px;background:var(--pan)}
+.car.on{border-color:var(--bz);background:#1d3a37}.car p{margin:4px 0 8px!important;font-size:17px;line-height:1.45}
+.campo{display:block;width:100%;background:#140a0f;border:1px solid var(--lin);border-radius:6px;padding:12px;margin:6px 0 16px;font-weight:400}
+.pro{font-style:italic;padding:14px 18px;background:#1d3a37;border-radius:8px;margin-bottom:1em}
+.sim{width:76px;height:76px;display:block;margin:0 auto 12px;stroke:var(--fogo);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tit #arte{height:52vh}.tit #palco{padding-top:18px}.tit h1{font-size:clamp(40px,11.5vw,60px);margin-bottom:10px}
+.tit #barra,.tit #topo .j{display:none}
+.lut #arte{height:96px}.lut #palco{padding-top:14px}.lut .ini h2{font-size:25px}
+.trem{animation:tr .3s}@keyframes tr{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fag{animation:fa 3s infinite alternate ease-in-out}@keyframes fa{to{transform:translateY(-7px);opacity:.75}}
+</style>
+</head>
+<body class="tit">
+<div id="topo"><b id="cap">A Voz Não Convidada</b><button class="j" id="bFicha">Ficha</button><button class="j" id="bBolsa">Bolsa</button><button id="bMenu">Menu</button></div>
+<svg id="arte" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+<main id="palco" aria-live="polite"><h1>A Voz Não Convidada</h1><p>Carregando a fogueira.</p></main>
+<div id="barra"></div>
+<dialog id="dlg"></dialog>
+<script>
+"use strict";
+/* ===== DADOS: atributos, deuses, poderes, itens, companheiros, inimigos ===== */
+const AT={for:'Força',agi:'Agilidade',ast:'Astúcia',pre:'Presença',esp:'Espírito'};
+/* Efeitos de poder: d=[dados,faces] dano; he=cura; sh=escudo; bu=dano por turno (3 turnos); st=atordoa; we=reduz dano inimigo; vu=dano extra sofrido; ad=ataques com vantagem; ls=drena; ev=esquiva garantida; br=fôlego */
+const DEUS={
+atena:{n:'Atena',s:'f',t:'deusa da sabedoria e da estratégia',ch:6,a:'ast',ic:'M12 21c-5 0-8-4-8-9V4l4 3h8l4-3v8c0 5-3 9-8 9zM9 11h.01M15 11h.01M11 14l1 2 1-2',cor:'Uma coruja de luz cinzenta abre as asas sobre você e olha feio para todo mundo, como se conferisse o dever de casa.',
+ pas:['Olho de coruja','ast','crit'],sus:'Um dia vai perguntar por quê. Que pergunte até o Olimpo responder.',
+ p:[['Ponto fraco',3,{d:[2,6],vu:2},'Você vê a falha antes do golpe.'],
+ {n:'Estrategista',d:'Controla a luta com planos.',p:[['Xeque',4,{we:3,ad:2},'Três jogadas à frente.'],['Xeque-mate',5,{d:[3,6],st:1,ad:1},'Não havia outra saída, e você sabia disso.']]},
+ {n:'Égide',d:'Defende e revida.',p:[['Muralha',4,{sh:12,we:2},'Um escudo de luz cinzenta.'],['Olhar da Égide',5,{d:[3,6],sh:12,we:2},'O inimigo vê o próprio medo no metal.']]},
+ ['Guerra justa',5,{d:[6,8],vu:4,ad:2},'O campo inteiro vira o seu tabuleiro.']]},
+ares:{n:'Ares',s:'m',t:'deus da guerra',ch:5,a:'for',ic:'M4 20L16 8M12 4l8 0 0 8M5 15l4 4M4 4l5 5',cor:'Uma lança vermelha arde no ar. O chalé 5 uiva de alegria. Alguém quebra uma cadeira para comemorar.',
+ pas:['Sangue quente','for','dano'],sus:'Se cair, levanta. Se não levantar, eu vou aí.',
+ p:[['Fúria',3,{d:[2,8]},'Tudo fica vermelho e simples.'],
+ {n:'Carnificina',d:'Dano puro.',p:[['Brado de guerra',4,{d:[2,8],vu:3},'Seu grito racha vidro.'],['Massacre',5,{d:[5,6],ls:1},'Você só para quando acaba.']]},
+ {n:'Campeão',d:'Aguenta e protege.',p:[['Pele de javali',4,{sh:14,ad:1},'Couro mais duro que bronze.'],['Último de pé',5,{d:[3,6],sh:12,he:8},'Você não recebeu permissão para cair.']]},
+ ['Bênção da guerra',5,{d:[7,8],sh:10},'Uma aura vermelha cobre você dos pés à cabeça.']]},
+apolo:{n:'Apolo',s:'m',t:'deus do sol, da música e da cura',ch:7,a:'agi',ic:'M12 7a5 5 0 100 10 5 5 0 000-10zM12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M4 20l2-2M18 6l2-2',cor:'Um sol do tamanho de um prato acende sobre você. Dá até para ouvir um acorde ao fundo. Exibido.',
+ pas:['Luz do dia','agi','cura'],sus:'Essa risada vai ser a minha canção favorita. Não contem às outras.',
+ p:[['Flecha solar',3,{d:[2,6],bu:2},'Luz com pontaria.'],
+ {n:'Curandeiro',d:'Mantém você inteiro.',p:[['Hino de cura',4,{he:16},'Uma nota só, segurada até fechar o corte.'],['Aurora',5,{he:18,d:[3,6]},'O que cura um lado queima o outro.']]},
+ {n:'Arqueiro do sol',d:'Queima à distância.',p:[['Chuva dourada',4,{d:[3,6],bu:3},'Uma flecha sobe. Trinta descem.'],['Meio-dia',5,{d:[4,6],bu:4,we:2},'Não sobra sombra onde se esconder.']]},
+ ['Verso final',5,{d:[5,8],he:20,bu:5},'Você canta, e a noite pede desculpas.']]},
+hefesto:{n:'Hefesto',s:'m',t:'deus do fogo e da forja',ch:9,a:'for',ic:'M4 5h11v6H4zM15 7h5v2h-5M9 11v10M7 21h4',cor:'Um martelo em brasa gira devagar sobre sua cabeça, rangendo como dobradiça velha.',
+ pas:['Mãos de forja','ast','escudo'],sus:'Saiu melhor do que qualquer coisa que eu fiz com as mãos.',
+ p:[['Granada de sucata',3,{d:[2,6],bu:2},'Parafusos, pólvora e fé.'],
+ {n:'Engenhoca',d:'Máquinas que atrapalham.',p:[['Torreta portátil',4,{bu:5,we:2},'Ela apita. Depois atira.'],['Autômato de bolso',5,{d:[3,6],sh:10,bu:4},'Cabe na mochila. Não cabe na sala.']]},
+ {n:'Metal vivo',d:'Golpes pesados.',p:[['Golpe de bigorna',4,{d:[3,8]},'Peso é argumento.'],['Metal líquido',5,{d:[4,6],vu:4,bu:3},'A armadura do inimigo passa para o seu lado.']]},
+ ['Coração de vulcão',5,{d:[7,8],bu:6},'O chão se abre e alguém lá embaixo aprova o serviço.']]},
+afrodite:{n:'Afrodite',s:'f',t:'deusa do amor e da beleza',ch:10,a:'pre',ic:'M12 20s-8-5-8-11a4.500 4.500 0 018-3 4.500 4.500 0 018 3c0 6-8 11-8 11z',cor:'Uma pomba rosada pousa sobre você e, de repente, seu cabelo está ótimo. Seu cabelo nunca esteve ótimo.',
+ pas:['Encanto natural','pre','esquiva'],sus:'Vai partir corações. Que o primeiro a sarar seja o seu.',
+ p:[['Voz doce',3,{we:3,d:[1,8]},'"Você não quer me machucar." E, por um segundo, ele não quer.'],
+ {n:'Charme',d:'Palavras que comandam.',p:[['Ordem gentil',4,{st:1,vu:2},'"Senta." Ele senta.'],['Coração partido',5,{d:[4,6],st:1},'Você diz a única frase que ele temia ouvir.']]},
+ {n:'Areia, a guerreira',d:'O lado de Afrodite que Esparta temia.',p:[['Espinhos de rosa',4,{d:[3,6],ls:1},'Lindo. E dói.'],['Beleza terrível',5,{d:[4,6],we:3,ad:1},'Ninguém consegue desviar o olhar nem do golpe.']]},
+ ['Mil navios',5,{d:[5,8],st:1,he:12},'Já fizeram uma guerra de dez anos por menos.']]},
+hermes:{n:'Hermes',s:'m',t:'deus dos viajantes, ladrões e mensageiros',ch:11,a:'agi',ic:'M12 3v18M8 7c0 3 8 3 8 6s-8 3-8 6M16 7c0 3-8 3-8 6s8 3 8 6M5 4c3 0 5 1 7 3 2-2 4-3 7-3',cor:'Um caduceu surge girando. No mesmo instante, três pessoas notam que estão sem carteira.',
+ pas:['Dedos leves','agi','ouro'],sus:'Endereço incompleto, mas eu acho. Eu sempre acho. Só me atraso.',
+ p:[['Golpe rápido',3,{d:[2,6],ev:1},'Você já saiu dali.'],
+ {n:'Ladrão',d:'Tira do inimigo o que ele usa.',p:[['Mão leve',4,{d:[2,6],we:3},'"Isto era seu?"'],['Furto impossível',5,{d:[3,6],we:3,vu:3},'Você roubou o equilíbrio dele. Literalmente.']]},
+ {n:'Mensageiro',d:'Velocidade absurda.',p:[['Pés alados',4,{ev:1,ad:2},'O chão vira sugestão.'],['Entrega expressa',5,{d:[5,6],ev:1},'Assine aqui.']]},
+ ['Estrada de mil passos',5,{d:[6,8],ev:1,ad:3},'Você ataca de todos os lados e chega antes de sair.']]},
+demeter:{n:'Deméter',s:'f',t:'deusa da colheita',ch:4,a:'esp',ic:'M12 22V8M12 8c0-3 0-5 0-6M12 12c-4 0-5-2-5-5 3 0 5 2 5 5zM12 12c4 0 5-2 5-5-3 0-5 2-5 5zM12 18c-4 0-5-2-5-5 3 0 5 2 5 5zM12 18c4 0 5-2 5-5-3 0-5 2-5 5z',cor:'Espigas de trigo se trançam em coroa sobre você. A neve em volta dos seus pés derrete, e nasce uma margarida.',
+ pas:['Raiz funda','esp','cura'],sus:'Come direito. Dorme cedo. Volta para casa antes do inverno.',
+ p:[['Raízes',3,{d:[2,6],we:2},'O asfalto racha e segura.'],
+ {n:'Primavera',d:'Cura e resistência.',p:[['Seiva',4,{he:12,sh:6},'Cheiro de chuva em terra seca.'],['Colheita farta',5,{he:16,d:[3,6]},'O que você planta, volta.']]},
+ {n:'Inverno',d:'A fome da terra.',p:[['Espinheiro',4,{d:[2,6],bu:4},'Bonito em abril. Péssimo em dezembro.'],['Terra morta',5,{d:[4,6],we:3,bu:3},'Foi assim que ela parou o mundo uma vez.']]},
+ ['A ira de Deméter',5,{d:[6,8],bu:5,we:3},'O campo inteiro se levanta com você.']]},
+dionisio:{n:'Dionísio',s:'m',t:'deus do vinho, do teatro e da loucura',ch:12,a:'pre',ic:'M12 6V2M12 4c3-2 5-1 6 0M8 8h.01M12 8h.01M16 8h.01M10 12h.01M14 12h.01M12 16h.01M8 8a2 2 0 100 .01M16 8a2 2 0 100 .01M12 8a2 2 0 100 .01M10 12a2 2 0 100 .01M14 12a2 2 0 100 .01M12 16a2 2 0 100 .01',cor:'Uma videira brota do nada e pendura um cacho de uvas na sua orelha. Alguém murmura: "Boa sorte".',
+ pas:['Alma da festa','pre','folego'],sus:'Que nunca tenha medo de rir na hora errada.',
+ p:[['Vertigem',3,{d:[1,8],we:3},'O chão resolve girar só para ele.'],
+ {n:'Loucura',d:'Confunde a mente.',p:[['Máscara trocada',4,{st:1,bu:2},'Ele se esquece de que lado está.'],['Delírio',5,{d:[4,6],st:1},'Golfinhos. Ele vê golfinhos.']]},
+ {n:'Bacanal',d:'Vinhas e energia.',p:[['Chicote de vinha',4,{d:[3,6],br:2},'A festa se recusa a acabar.'],['Banquete selvagem',5,{d:[3,6],he:12,br:2},'Todo mundo dança. Até quem não quer.']]},
+ ['Terceiro ato',5,{d:[6,8],st:1,we:3},'As cortinas se abrem. A tragédia é dele.']]},
+hecate:{n:'Hécate',s:'f',t:'deusa da magia e das encruzilhadas',ch:20,a:'esp',ic:'M12 3v18M4 21l8-9 8 9M8 5a4 4 0 008 0M6 3h.01M18 3h.01',cor:'Duas tochas cruzadas ardem em verde. As sombras de todo mundo apontam para você, inclusive as que não deviam.',
+ pas:['Terceiro caminho','esp','folego'],sus:'Três estradas adiante. Eu ilumino. Você escolhe.',
+ p:[['Fogo de encruzilhada',3,{d:[2,6],bu:2},'Verde, frio e mal-educado.'],
+ {n:'Névoa',d:'Ilusões e fuga.',p:[['Véu',4,{ev:1,we:3},'Onde ele bate, você não está.'],['Cidade de espelhos',5,{d:[3,6],ev:1,st:1},'Há doze de você. Todos sorriem.']]},
+ {n:'Encruzilhada',d:'Maldições e chamas.',p:[['Praga antiga',4,{bu:5,vu:2},'Uma palavra que ninguém dizia havia mil anos.'],['Três tochas',5,{d:[4,6],bu:5},'Passado, presente e azar.']]},
+ ['Noite de Hécate',5,{d:[6,8],bu:6,ev:1},'Os cães uivam. Ela escuta, mesmo em silêncio.']]},
+nemesis:{n:'Nêmesis',s:'f',t:'deusa da vingança e do equilíbrio',ch:16,a:'ast',ic:'M12 3v18M7 21h10M4 7h16M4 7l-2 7h5zM20 7l-3 7h5z',cor:'Uma balança escura se forma no ar e pende, devagar, para o seu lado. A roda de campistas dá um passo atrás.',
+ pas:['Conta aberta','ast','dano'],sus:'O mundo vai te dever uma. Cobre com juros justos.',
+ p:[['Olho por olho',3,{d:[2,6],ls:1},'O que ele tirou, volta.'],
+ {n:'Vingança',d:'Dor devolvida.',p:[['Dívida',4,{d:[2,8],vu:3},'Está tudo anotado.'],['Cobrança',5,{d:[5,6],ls:1},'Hoje é o vencimento.']]},
+ {n:'Equilíbrio',d:'Tira do forte, dá ao fraco.',p:[['Prato da balança',4,{we:3,sh:10},'Menos para ele. Mais para você.'],['Justa medida',5,{d:[3,6],we:4,he:10},'Agora sim, uma luta igual.']]},
+ ['Sentença',5,{d:[6,8],ls:1,vu:4},'Ninguém está acima da conta.']]},
+iris:{n:'Íris',s:'f',t:'deusa do arco-íris e das mensagens',ch:14,a:'pre',ic:'M2 18a10 10 0 0120 0M6 18a6 6 0 0112 0M10 18a2 2 0 014 0',cor:'Um arco-íris inteiro cabe sobre sua cabeça, à noite, na neve. É ridículo. É lindo.',
+ pas:['Boa recepção','pre','cura'],sus:'Se um dia chover em você, olhe para cima. Sou eu acenando.',
+ p:[['Clarão',3,{d:[1,8],we:3},'Todas as cores ao mesmo tempo. Nos olhos.'],
+ {n:'Prisma',d:'A luz corta.',p:[['Lâmina de luz',4,{d:[3,6],vu:2},'O violeta é o mais afiado.'],['Espectro completo',5,{d:[4,6],bu:4},'Sete golpes, um por cor.']]},
+ {n:'Mensageira',d:'Apoio e calma.',p:[['Ponte de cor',4,{ad:2,he:8},'Alguém, em algum lugar, torce por você.'],['Depois da chuva',5,{he:16,sh:10},'Tudo passa. Isto também.']]},
+ ['Arco do mundo',5,{d:[5,8],he:15,we:3},'Uma ponte de luz liga você a todos que se lembram do seu nome.']]},
+hipnos:{n:'Hipnos',s:'m',t:'deus do sono',ch:15,a:'esp',ic:'M16 4a9 9 0 100 16 7 7 0 010-16zM17 9h4l-4 5h4',cor:'Uma lua sonolenta aparece, boceja e deixa cair uma pena no seu nariz. Metade da plateia cochila.',
+ pas:['Sono leve','esp','folego'],sus:'Shh. Deixa dormir mais um pouquinho.',
+ p:[['Bocejo contagioso',3,{d:[1,6],we:3},'Impossível resistir.'],
+ {n:'Sonho bom',d:'Descanso como arma.',p:[['Cochilo de guerra',4,{he:12,br:1},'Dez segundos. Oito horas de sono.'],['Cobertor de nuvem',5,{he:14,sh:14},'Cinco minutinhos a mais.']]},
+ {n:'Pesadelo',d:'O que mora debaixo da cama.',p:[['Paralisia',4,{st:1,vu:2},'Ele quer gritar e não consegue.'],['Terror noturno',5,{d:[4,6],st:1},'Era só um sonho. Era?']]},
+ ['Sono profundo',5,{d:[5,8],st:1,he:15},'Até Zeus já caiu nessa. Duas vezes.']]},
+nice:{n:'Nice',s:'f',t:'deusa da vitória',ch:17,a:'for',ic:'M12 21c-6-2-8-7-7-14M12 21c6-2 8-7 7-14M5 11l3 1M6 15l3 0M19 11l-3 1M18 15l-3 0M12 5l1 2h2l-2 1 1 3-2-2-2 2 1-3-2-1h2z',cor:'Uma coroa de louros dourada desce sobre você com som de estádio lotado. Dá vontade de levantar uma taça.',
+ pas:['Só o pódio','for','crit'],sus:'Primeiro choro, primeiro lugar.',
+ p:[['Investida',3,{d:[2,8]},'Segundo lugar é o primeiro dos perdedores.'],
+ {n:'Recordista',d:'Golpes decisivos.',p:[['Aquecimento',4,{ad:3,br:1},'Agora valendo.'],['Quebra de recorde',5,{d:[5,6],ad:1},'De novo. Mais rápido. Melhor.']]},
+ {n:'Asas da vitória',d:'Avança sem parar.',p:[['Bater de asas',4,{d:[2,6],sh:8},'Douradas, breves, suficientes.'],['Volta olímpica',5,{d:[3,6],he:10,sh:8},'A torcida não deixa você cair.']]},
+ ['Vitória inevitável',5,{d:[7,8],ad:2},'O placar já estava escrito.']]},
+hebe:{n:'Hebe',s:'f',t:'deusa da juventude',ch:18,a:'agi',ic:'M7 3h10l-1 8a4 4 0 01-8 0zM12 15v5M8 21h8M7 5H3c0 4 2 5 4 5M17 5h4c0 4-2 5-4 5',cor:'Uma taça brilhante se inclina e derrama luz em você. Suas olheiras somem. A de todo mundo em volta, não.',
+ pas:['Segundo fôlego','agi','folego'],sus:'Cresce devagar. Eu seguro o tempo o quanto puder.',
+ p:[['Energia de recreio',3,{d:[2,6],br:1},'Quem cansa é adulto.'],
+ {n:'Copeira dos deuses',d:'Néctar e cura.',p:[['Gole de néctar',4,{he:14,ad:1},'Tem gosto do seu bolo favorito.'],['Rodada divina',5,{he:18,sh:8},'Por conta da casa.']]},
+ {n:'Tempo roubado',d:'Envelhece o inimigo.',p:[['Dor nas costas',4,{we:3,vu:3},'Ele sente os três mil anos de uma vez.'],['Anos demais',5,{d:[4,6],we:3},'"No meu tempo", ele começa, e desaba.']]},
+ ['Eterna juventude',5,{d:[5,8],he:22},'Você volta ao primeiro minuto da luta. Ele, não.']]},
+tique:{n:'Tique',s:'f',t:'deusa da sorte',ch:19,a:'agi',ic:'M5 5h14v14H5zM9 9h.01M15 15h.01M12 12h.01M15 9h.01M9 15h.01',cor:'Uma cornucópia despeja moedas de luz. Uma delas é de verdade e bate na sua testa.',
+ pas:['Sorte de principiante','agi','sorte'],sus:'Cara, vem me visitar. Coroa, eu vou.',
+ p:[['Aposta',3,{d:[1,20]},'Pode dar muito certo.'],
+ {n:'Boa sorte',d:'Tudo a seu favor.',p:[['Trevo',4,{ev:1,he:8},'Você tropeça. O golpe passa por cima.'],['Maré boa',5,{ad:3,he:12,ev:1},'Hoje é o seu dia.']]},
+ {n:'Azar alheio',d:'Tudo contra ele.',p:[['Casca de banana',4,{st:1,d:[1,8]},'Clássico é clássico.'],['Sexta-feira treze',5,{d:[2,20],vu:3},'Um piano. De onde veio um piano?']]},
+ ['A roda gira',5,{d:[4,20]},'Todas as fichas. Tudo no seu número.']]}
+};
+const LACO={al:{atena:['nice','hefesto'],ares:['afrodite','nice'],apolo:['hermes','iris'],hefesto:['dionisio'],afrodite:['hebe'],hermes:['iris','tique'],demeter:['hecate','dionisio'],hecate:['hipnos'],nemesis:['atena','hecate'],iris:['hebe'],hipnos:['dionisio'],hebe:['apolo'],tique:['dionisio']},
+ rv:{atena:['ares'],hefesto:['ares','afrodite'],nemesis:['tique','hermes','hebe'],hipnos:['nice'],iris:['hecate'],apolo:['dionisio'],demeter:['ares'],tique:['nice']}};
+const laco=(a,b)=>a===b?'ir':((LACO.al[a]||[]).includes(b)||(LACO.al[b]||[]).includes(a))?'al':((LACO.rv[a]||[]).includes(b)||(LACO.rv[b]||[]).includes(a))?'rv':'';
+
+const DEF={
+hybris:{n:'Hýbris',t:'orgulho',d:'Você sabe que faria melhor do que os deuses.'},
+menis:{n:'Mênis',t:'rancor',d:'Você nunca esqueceu uma ofensa. Nenhuma.'},
+periergia:{n:'Periergia',t:'curiosidade',d:'Placas de "não toque" parecem convites.'},
+authadeia:{n:'Authádeia',t:'teimosia',d:'Mudar de ideia é para quem estava errado.'},
+phthonos:{n:'Phthónos',t:'inveja',d:'O que é dos outros sempre brilha mais.'},
+philotimia:{n:'Philotimía',t:'fome de reconhecimento',d:'O que você mais teme é ser esquecido.'}};
+/* tentações por capítulo */
+const TENT={
+ohio:{hybris:'Desafiar o rei à mesa dele: ninguém come mais do que eu',menis:'Fazer o rei engolir cada nome que ele roubou',periergia:'Provar só uma garfada, para entender como funciona',authadeia:'Ficar sentado até ele desistir. Eu não desisto primeiro',phthonos:'Pegar o trono dele, nem que seja por cinco minutos',philotimia:'Subir na mesa e anunciar a todos quem eu sou'},
+arena:{hybris:'Mostrar ao falso Zeus como um herói de verdade dirige',menis:'Ele roubou meu caminhão. Vai pagar em peças',periergia:'Apertar o botão vermelho sem etiqueta',authadeia:'Acelerar em linha reta. Ele que desvie',phthonos:'Tomar o caminhão dele. O dele é maior',philotimia:'Dar um cavalinho de pau para a torcida gritar meu nome'},
+palco:{hybris:'Dizer ao deus do deboche que ele não tem graça',menis:'Usar o microfone para destruir quem já riu de mim',periergia:'Olhar atrás da cortina que ninguém quer que eu veja',authadeia:'Repetir a mesma piada até rirem',phthonos:'Roubar o número do comediante anterior',philotimia:'Pedir aplausos. Mais. Mais alto'},
+galo:{hybris:'Segurar a porta sozinh[o|a]. Eu basto',menis:'Sair e caçar uma por uma',periergia:'Escutar o que a voz lá fora quer contar',authadeia:'Não recuar um passo, nem que me peçam',phthonos:'Tomar para mim o dom do vigia',philotimia:'Gritar meu nome para a noite. Que ela saiba quem está aqui'},
+casa:{hybris:'Ela é uma deusa menor. Eu sou maior do que isto',menis:'Fazer com que ela sinta cada nome arrancado',periergia:'Ouvir só mais um segredo antes de lutar',authadeia:'Avançar sem plano, sem pausa, até o fim',phthonos:'Querer para mim todas as vozes desta casa',philotimia:'Deixar que ela espalhe meu nome pelo mundo'}};
+
+const ARMA={
+espada:{n:'Espada de bronze',a:'for',d:8,t:'Equilibrada. Escolha segura.',pr:0},
+lanca:{n:'Lança curta',a:'for',d:10,t:'Bate mais forte, acerta menos (−1).',ac:-1,pr:0},
+arco:{n:'Arco de teixo',a:'agi',d:8,t:'Abre a luta com vantagem.',ini:1,pr:0},
+adagas:{n:'Par de adagas',a:'agi',d:6,t:'Crítico com 18 ou mais.',cr:18,pr:0},
+cajado:{n:'Cajado de encruzilhada',a:'esp',d:6,t:'Recupera 2 de Fôlego por ataque.',br:1,pr:0},
+martelo:{n:'Martelo "Segunda-feira"',a:'for',d:12,t:'Pesado e desagradável. Acerta menos (−2).',ac:-2,pr:14},
+leque:{n:'Leque de lâminas',a:'pre',d:8,t:'Para quem luta com estilo. Usa Presença.',pr:14},
+livro:{n:'Livro de capa de bronze',a:'ast',d:8,t:'Conhecimento dói. Usa Astúcia.',pr:14}};
+const ITEM={
+ambrosia:{n:'Ambrosia',t:'Recupera 18 de Vida.',pr:5,u:1},
+nectar:{n:'Néctar',t:'Recupera 6 de Fôlego.',pr:5,u:1},
+kit:{n:'Kit de curativos',t:'Trata um ferimento. Não funciona em combate.',pr:9,u:2},
+cafe:{n:'Café de caminhoneiro',t:'Reduz 2 de Cansaço.',pr:4,u:1},
+fogo:{n:'Frasco de fogo grego',t:'Causa 4d6 de dano em combate.',pr:7,u:3},
+fumaca:{n:'Bomba de fumaça',t:'O próximo ataque inimigo erra.',pr:6,u:3},
+moeda:{n:'Moeda de duas caras',t:'Rola de novo um teste que falhou.',pr:8,u:0},
+jaqueta:{n:'Jaqueta forrada de bronze',t:'+1 de Defesa.',pr:10,eq:'arm',def:1},
+peitoral:{n:'Peitoral dobrável',t:'+2 de Defesa.',pr:20,eq:'arm',def:2},
+manto:{n:'Manto de lã de carneiro mal-humorado',t:'+1 de Defesa e +2 de Fôlego máximo.',pr:22,eq:'arm',def:1,br:2},
+apito:{n:'Apito de Argos',t:'+1 em testes de Astúcia.',pr:12,eq:'amu',at:'ast'},
+fita:{n:'Fita de Olímpia',t:'+1 em testes de Força e Agilidade.',pr:18,eq:'amu',at:'for',at2:'agi'},
+brinco:{n:'Brinco de sereia aposentada',t:'+1 em testes de Presença.',pr:12,eq:'amu',at:'pre'},
+bolota:{n:'Bolota do bosque sagrado',t:'Quente ao toque. Alguém vai querer isto de volta.'},
+recibo:{n:'Recibo de nomes frescos',t:'"Origem: Central. Lebanon, Kansas." Pista.'},
+fitak:{n:'Fita cassete com trovão',t:'Um trovão antigo, gravado de longe. Pista.'},
+maca:{n:'Miolo de maçã dourada',t:'Lembrança de Éris. Pista.'},
+pena:{n:'Pena do galo vigia',t:'Quem a carrega não dorme em serviço. Pista.'}};
+
+const FERI=[['Costela trincada','for'],['Tornozelo torcido','agi'],['Concussão leve','ast'],['Corte no rosto','pre'],['Queimadura fria','esp']];
+
+/* q = falas em [Ohio, arena, palco, véspera do fim]; c1/c2 = conversas; ac = acidente; fim = epílogo */
+const GENTE={
+will:{n:'Will Solace',g:'m',d:'apolo',a:'ast',sk:['Primeiros socorros','he',12],b:'Curandeiro do chalé 7. Leva mais gaze do que roupa.',
+ q:['Isso tudo é fritura. Clinicamente, estou apavorado.','Se alguém sair voando, caia de lado. De lado!','Rir faz bem ao coração. Ele não vai rir, vai?','Trouxe curativo para todo mundo. Volte para usar os seus.'],
+ c1:['Will organiza as gazes por tamanho pela terceira vez. "Quando fico nervoso, eu arrumo. Se eu parar, começo a contar quem não voltou no verão passado."',['Ajudar a dobrar as gazes, sem dizer nada','Ele demora a perceber que você está ajudando. Quando percebe, sorri com o rosto inteiro.',2],['"Você salvou muita gente também."','"É o que dizem." Ele dobra mais uma. "Obrigado por dizer."',1]],
+ c2:'"Não sou bom de arco nem de espada", ele admite. "Mas aprendi uma coisa: ninguém lembra de quem ganhou a luta quando está sangrando. Lembram de quem ficou."',ac:'Will usa o próprio corpo para cobrir você e quebra o pulso. Pulso de curandeiro.',fim:'Will troca seu curativo e finge que não está orgulhoso.'},
+miranda:{n:'Miranda Gardiner',g:'f',d:'demeter',a:'esp',sk:['Cerca viva','sh',10],b:'Cuida do chalé 4 enquanto a conselheira dorme o inverno. Fala com mudas. As mudas respondem.',
+ q:['Aquela alface está gritando. Ninguém mais ouve?','Eles pavimentaram um campo de milho para fazer isto.','As plantas de plástico do palco são a coisa mais triste que já vi.','Plantei uma coisa no acampamento antes de sair. Quero ver nascer.'],
+ c1:['Miranda rega um cacto no painel do caminhão. "Todo mundo acha que inverno é morte. É só a terra respirando fundo."',['"Qual o nome do cacto?"','"Geraldo", ela responde na hora, e fica vermelha. "Ele é sensível."',2],['"Cactos não precisam de tanta água."','Ela olha para o regador. Olha para o cacto. "A gente estava tendo um momento."',1]],
+ c2:'"Assumi o chalé sem ninguém me perguntar se eu queria", diz ela. "Descobri que queria. Mas teria sido bom perguntarem."',ac:'Miranda segura o golpe com uma parede de raízes, e a parede cai em cima dela. Clavícula.',fim:'Miranda batiza uma muda de carvalho com o seu nome. Ela já deu trabalho.'},
+nyssa:{n:'Nyssa Barrera',g:'f',d:'hefesto',a:'for',sk:['Bomba de rebites','d',9],b:'Conserta motor com grampo de cabelo. Não pergunte de quem era o grampo.',
+ q:['A exaustão desta cozinha viola umas doze leis. E a física.','Quem soldou este caminhão devia pedir desculpas ao metal.','O microfone está com mau contato. Vou enlouquecer.','Reforcei sua arma. Se quebrar, quebre em cima dela.'],
+ c1:['Nyssa está com o braço inteiro dentro do motor. "Lá no chalé, nada dá certo desde o verão. As coisas explodem. Dizem que é maldição."',['"E você, acha que é?"','"Acho que é luto", ela responde, sem tirar o braço dali. "Mas luto não tem parafuso para apertar."',2],['"Maldição se resolve com fita isolante."','Ela ri tão alto que bate a cabeça no capô.',1]],
+ c2:'Ela lhe mostra uma chave de fenda gasta. "Era do nosso conselheiro. Ele dizia que toda máquina quer funcionar. Pessoas também, acho."',ac:'A bomba de Nyssa funciona bem demais. Ela sai mancando, com as sobrancelhas chamuscadas.',fim:'Nyssa conserta o jingle do caminhão. Agora ele toca duas vezes mais alto. Foi de propósito.'},
+lou:{n:'Lou Ellen',g:'f',d:'hecate',a:'esp',sk:['Troca-troca','we',3],b:'Filha da magia, com fama de roubar narizes. Devolve quase todos.',
+ q:['Posso transformar o purê em sapos? Seria uma melhora.','Fiz a placa dele dizer "Rei do Bocejo". De nada.','Um deus que vive de falar mal dos outros. Adorei. Não confio.','A Névoa está com medo daquele lugar. Eu nem sabia que ela podia.'],
+ c1:['Lou Ellen faz uma moeda atravessar a mão dela. E a sua. "Antes do verão, a gente dormia no chão do chalé 11. Filhos de deus pequeno. Agora tenho uma porta com número. Abro e fecho só para ouvir."',['"Que som ela faz?"','"De porta", diz ela. "De porta minha." E, por um instante, não faz nenhuma piada.',2],['"Devolve meu nariz."','Você leva a mão ao rosto. Ela devolve. "Estava testando."',1]],
+ c2:'"Truque é fácil", ela diz. "Difícil é alguém olhar para você quando não está fazendo truque nenhum. Você olhou. Achei estranho. Continue."',ac:'O feitiço de Lou Ellen ricocheteia. Ela fica com três sombras e nenhuma delas consegue andar.',fim:'Lou Ellen devolve seu nariz. Você nem tinha notado.'},
+clovis:{n:'Clovis',g:'m',d:'hipnos',a:'esp',sk:['Cantiga de ninar','st',1],b:'Dorme vinte horas por dia. Nas outras quatro, sabe coisas demais.',
+ q:['Sonhei com este lugar. No sonho, a gente não entrava.','Dormi durante a explosão. Foi boa?','Zzz... conta a do ciclope... zzz.','Alguém dorme muito fundo, embaixo de tudo isto. Não faz barulho quando chegar lá.'],
+ c1:['Clovis abre um olho. "Você fala dormindo. Disse o nome de uma pessoa. Eu não ouvi, por educação."',['Contar de quem era o nome','Ele escuta até o fim, acordado. Depois você entende o tamanho do elogio.',2],['"O que mais você viu?"','"Um pato", responde ele, muito sério, e volta a dormir.',1]],
+ c2:'"Todo mundo acha que durmo para fugir", murmura ele. "É o contrário. Lá dentro é que as coisas estão chegando. Alguém tem que vigiar."',ac:'Clovis adormece no meio do golpe e não acorda. Respira bem, até ronca, mas a missão acabou para ele.',fim:'Clovis acorda, diz "você conseguiu" e dorme outra vez. Em termos de Clovis, foi um desfile.'},
+pollux:{n:'Pollux',g:'m',d:'dionisio',a:'pre',sk:['Vinhas','we',3],b:'Quieto, gentil. Sempre deixa um lugar vago ao lado.',
+ q:['Meu pai adoraria este lugar. É por isso que me preocupa.','Já vi festas acabarem assim. Pior: já organizei.','Meu irmão era o engraçado. Deixa eu tentar por ele.','Desta vez volta todo mundo. Eu decidi.'],
+ c1:['Pollux divide o lanche em três partes. Olha para a terceira por um tempo. "Força do hábito. Éramos dois."',['"Como ele era?"','Ele fala por uma hora. É a primeira vez que você o ouve rir.',2],['Pegar o terceiro pedaço e dividir de novo','"Ele teria feito igual", diz Pollux, e come.',1]],
+ c2:'"Achei que gastar o nome dele fosse gastar a saudade", ele conta. "Não gasta. Pode perguntar sempre que quiser."',ac:'Pollux puxa você para fora do caminho e leva o golpe no joelho. "Tudo bem", ele diz. Não está tudo bem.',fim:'Pollux guarda um lugar para você na mesa 12. O terceiro pedaço é seu.'},
+mitchell:{n:'Mitchell',g:'m',d:'afrodite',a:'pre',sk:['Palavra certa','ad',1],b:'O mais simpático do chalé 10, o que ele chama de "barra baixa, mas obrigado".',
+ q:['Aquela garçonete não quer estar aqui. Olha as mãos dela.','Couro com franja e raio de plástico. Isso, sim, é crime.','Respira, sorri, e não olhe para a cadeira vazia.','Você está com medo. Eu também. Combina com a gente.'],
+ c1:['Mitchell arruma sua gola sem pedir licença. "No meu chalé, bondade conta como fraqueza. Eu devia ter decorado isso."',['"Ainda bem que não decorou."','Ele para com a mão na sua gola. "Vou guardar essa."',2],['"Minha gola estava ótima."','"Estava pedindo socorro", diz ele, com toda a delicadeza.',1]],
+ c2:'"Amor não é o drama", ele diz. "É lembrar que a pessoa não gosta de cebola. Você não gosta de cebola, aliás. Eu notei."',ac:'Mitchell convence o monstro a parar, e o monstro para em cima do pé dele.',fim:'Mitchell deixa um casaco novo na sua cama. Serve perfeitamente, claro.'},
+malcolm:{n:'Malcolm Pace',g:'m',d:'atena',a:'ast',sk:['Plano B','vu',3],b:'Segura o chalé 6 enquanto a irmã procura alguém. Tem mapas dos mapas.',
+ q:['Ele foi rei na Tessália. Derrubou um bosque sagrado. Preciso dizer mais?','Rei de Élis. Fingia ser Zeus. Terminou mal. Repare no padrão.','Momo foi expulso do Olimpo por criticar os deuses. Tecnicamente, tinha razão.','Lebanon, Kansas. O centro exato do país. Claro que é lá.'],
+ c1:['Malcolm risca um mapa. "Minha irmã não dorme há dias. Procura um garoto que sumiu do nada. E eu aqui, marcando postos de gasolina."',['"Postos de gasolina também salvam gente."','Ele considera a frase, sob vários ângulos. "Argumento aceito."',2],['"Você também devia dormir."','"Está agendado", ele diz, e lhe mostra a agenda. Está mesmo.',1]],
+ c2:'"Ninguém escreve sobre o segundo em comando", ele observa. "Eu sei porque procurei." Fecha o caderno. "Comecei a escrever sobre você."',ac:'O plano de Malcolm dá certo, menos a parte em que ele devia sair da frente.',fim:'Malcolm lhe entrega um relatório de quarenta páginas. A dedicatória é boa.'},
+connor:{n:'Connor Stoll',g:'m',d:'hermes',a:'agi',sk:['Mão no bolso alheio','d',8],b:'Metade de uma dupla de ladrões. A outra metade ficou de castigo.',
+ q:['Peguei os talheres. Todos. Não sei explicar.','O caminhão dele está com a chave na ignição. Isto é um teste?','Me dá dois minutos com a bilheteria.','Roubei uma coisa sua no primeiro dia. Devolvo quando a gente voltar. Então volte.'],
+ c1:['Connor tenta vender para você o seu próprio isqueiro. "Sem meu irmão, eu nem sei contar a piada. Ele faz a primeira parte."',['Fazer a primeira parte da piada','Está tudo errado, o tempo, a voz, tudo. Connor chora de rir assim mesmo.',2],['Comprar o isqueiro','"Negócio fechado!" Ele fica quase ofendido por não ter havido briga.',1]],
+ c2:'"Quando nosso primeiro conselheiro traiu todo mundo, eu fiquei com raiva", diz ele, sério uma vez na vida. "Era dele que eu tinha aprendido a cuidar dos novatos. Então eu cuido. De raiva."',ac:'Connor rouba a arma do monstro e descobre que ela era pesada demais para o ombro dele.',fim:'Connor devolve o que roubou no primeiro dia: seu bilhete de ônibus só de ida.'},
+paolo:{n:'Paolo Montes',g:'m',d:'hebe',a:'agi',sk:['Gás total','br',4],b:'Brasileiro, recém-chegado, animado demais. Vive perdendo coisas. Às vezes, partes do corpo.',
+ q:['Rodízio sem picanha não é rodízio. É cilada.','Lá em casa isso se chama trânsito normal.','Eu entendi metade das piadas. Ri de todas.','Bora. No Brasil a gente só vai embora depois de se despedir três vezes. Estou na primeira.'],
+ c1:['Paolo oferece paçoca. Você não faz ideia de onde ele tirou aquilo em Indiana. "Meu inglês é ruim, dizem. Eles não sabem que sou engraçadíssimo em português."',['Pedir que ele conte uma piada em português','É a piada do pavê. Ele quase cai do banco. Você também.',2],['Aceitar a paçoca e o silêncio','"Isso aí", ele diz, de boca cheia. "Gente que respeita paçoca."',1]],
+ c2:'"Cheguei e não conhecia ninguém", conta ele. "Aí perdi um braço na corrida e todo mundo foi procurar. Juntos! Foi o melhor dia." Ele mexe os dedos. "Colaram certinho."',ac:'Paolo perde uma perna. Calma: ela é encontrada. Mas precisa colar, e isso leva uns dias.',fim:'Paolo se despede de você pela terceira vez e fica para o jantar.'},
+chiara:{n:'Chiara Benvenuti',g:'f',d:'tique',a:'agi',sk:['Sete no dado','ad',2],b:'Novata, italiana, sortuda. Nunca aposte com ela. Nunca.',
+ q:['Aposto dez dracmas que a sobremesa morde.','Quarenta para um contra a gente. Adoro.','Joguei uma moeda. Ela caiu em pé. Isso não é bom.','Pela primeira vez não quero saber a probabilidade.'],
+ c1:['Chiara embaralha cartas com uma mão só. "Todo mundo acha fácil. Sorte! Mas sorte é ver o ônibus bater depois que você desceu."',['"Isso pesa."','Ela para de embaralhar. "Pesa", repete, como quem prova a palavra. "Sim."',2],['"Tira uma carta para mim."','Ás. Você tira outra. Ás. "Parou", ela diz.',1]],
+ c2:'"Sabe o que eu nunca ganhei?", pergunta ela. "Um jogo em que alguém quisesse que eu ganhasse." Ela lhe dá uma carta. Dois de paus. "Guarda. É a pior do baralho. É a única que é minha."',ac:'A sorte de Chiara tira a cabeça dela da frente. O braço, não.',fim:'Chiara perde uma aposta para você. De propósito, mas jura que não.'},
+damien:{n:'Damien White',g:'m',d:'nemesis',a:'for',sk:['Troco','d',10],b:'Novato do chalé 16. Tem uma lista. Você ainda não está nela.',
+ q:['Ele cortou as árvores de uma deusa. Merece o que tem. E mais.','Alguém devia avisar Zeus. Ah, é. Zeus não atende.','Ele não perdoa ninguém. Finalmente, um deus sincero.','Ela pegou nomes que não eram dela. Tem que devolver. É simples.'],
+ c1:['Damien risca um nome da lista. "Perdoado", ele resmunga, como se doesse.',['"O que ele tinha feito?"','"Me chamou de amigo e depois esqueceu meu aniversário." Pausa. "Eu também esqueci o dele. Empatou."',2],['"Posso ver a lista?"','Ele a cobre com o braço. "Quer entrar nela?"',1]],
+ c2:'"Vingança é só alguém querendo que a conta feche", ele diz. "Ninguém ensina a outra parte. Que você também deve coisas boas às pessoas." Ele lhe devolve o casaco emprestado, dobrado.',ac:'Damien devolve cada golpe em dobro e leva o último de volta. Costelas.',fim:'Damien lhe mostra a lista. Seu nome está numa coluna nova: "devo uma".'},
+holly:{n:'Holly Victor',g:'f',d:'nice',a:'for',sk:['Medalha de ouro','d',9],b:'Novata, gêmea, competitiva até para escovar os dentes.',
+ q:['Eu como mais do que ele. Alguém me segura.','ISTO TEM PÓDIO?','Se ele der notas, eu quero dez. Se der nove, tem luta.','Minha irmã vai ficar furiosa por eu ter chegado ao fim do mundo primeiro.'],
+ c1:['Holly cronometra a sua troca de pneu. "Quarenta segundos. A Laurel faria em trinta e nove, e nunca mais calaria a boca."',['"E se ninguém estivesse contando?"','Ela olha para o cronômetro como se ele tivesse mentido. "Nunca experimentei", confessa.',2],['"De novo. Eu faço em trinta."','Você não faz em trinta. Ela está radiante.',1]],
+ c2:'"Sabe quando eu ganho dela?", diz Holly. "Fico feliz uns dois segundos. Aí olho para o lado e quero que ela esteja lá." Ela chuta uma pedra. "Se contar isso, eu nego."',ac:'Holly chega primeiro ao monstro. Tornozelo quebrado, medalha no peito.',fim:'Holly mede quem abraça mais forte. Ela ganha.'},
+sherman:{n:'Sherman Yang',g:'m',d:'ares',a:'for',sk:['Pancada','d',11],b:'Novato do chalé 5. Resolve problemas batendo neles. Alguns param de ser problemas.',
+ q:['Bato no gerente ou no cardápio?','Finalmente um lugar com o meu tipo de música.','Se ele zoar meu cabelo, eu derrubo o prédio.','Fico na frente. Nem discute.'],
+ c1:['Sherman faz flexões no acostamento. "Todo mundo acha que não tenho medo. Beleza. É para isso que serve a cara."',['Fazer flexões ao lado dele','Você para na nona. Ele diminui o ritmo, sem comentar. É a coisa mais gentil que ele já fez.',2],['"E do que você tem medo?"','"De você me perguntar isso." Mais dez.',1]],
+ c2:'"No meu chalé, se você cai, ninguém ajuda", ele conta. "Eles ficam em volta para ninguém te bater enquanto você levanta. É diferente. É melhor."',ac:'Sherman derruba o monstro com a cabeça. Funciona. Ele vê estrelas até quinta-feira.',fim:'Sherman lhe dá um soco no ombro. Vai ficar roxo. É carinho.'},
+marina:{n:'Marina Duarte',g:'f',d:'iris',a:'pre',novo:1,sk:['Flash','we',3],b:'Fotógrafa de 16 anos, filha de Íris. Péssima mentirosa: muda de cor.',
+ q:['Não consigo focar o rosto dele. Ele não para de mastigar.','Fotografei o raio. Não aparece raio nenhum na foto.','Se eu ficar amarela, é porque estou fingindo que achei graça.','Tirei uma foto nossa. Se alguém esquecer, eu mostro.'],
+ c1:['Marina lhe mostra a câmera. "Perdi minha avó no ano passado. Ela esqueceu meu nome antes. Desde então eu fotografo tudo."',['"Me mostra uma foto dela?"','Uma senhora ri, de olhos fechados, na chuva. Vocês olham para ela durante muito tempo.',2],['"Tira uma minha?"','Você sai piscando. Ela diz que ficou ótima. Está completamente roxa.',1]],
+ c2:'"Achei que filha de Íris servisse para mandar recado", ela diz. "Agora ninguém atende. Então guardo os recados aqui." Bate na câmera. "Alguém ainda vai querer ouvir."',ac:'O flash cega o monstro e Marina também. Ela volta ao acampamento de olhos vendados.',fim:'Marina prega uma foto dos três na parede. Ninguém se lembra de quando ela foi tirada, mas todos sorriem.'},
+bia:{n:'Bia Kowalski',g:'f',d:'ares',a:'pre',novo:1,sk:['Trégua','sh',11],b:'Filha de Ares, 16 anos, pacifista. O chalé 5 fez uma intervenção. Ela serviu chá.',
+ q:['Ninguém luta com a boca cheia. É uma janela diplomática.','Ele só quer que alguém diga que ele importa. E um exorcismo.','Humor é a guerra dos outros. Vai com calma.','Vou tentar conversar primeiro. Se não der, sinto muito por ela.'],
+ c1:['Bia embrulha a espada num cachecol. "Eu sei usar. Sou a melhor do chalé, aliás. Por isso mesmo."',['"É preciso mais coragem para não usar."','Ela lhe oferece metade do cachecol. Está frio. Você aceita.',2],['"Pode me ensinar?"','Em quatro segundos você está no chão. "Lição um", diz ela. "Desculpe."',1]],
+ c2:'"Meu pai também é o deus de quem volta da guerra", diz ela. "Ninguém faz estátua dessa parte. Quando ele voltar a falar, vou reclamar."',ac:'Bia se põe entre vocês e o monstro, de braços abertos. Funciona por dois segundos. Bastam.',fim:'Bia convence o chalé 5 a fazer uma noite do chá. Há feridos, mas poucos.'},
+caleb:{n:'Caleb Thorne',g:'m',d:'demeter',a:'for',novo:1,sk:['Espirro de pólen','st',1],b:'Filho de Deméter, 16 anos, alérgico a pólen. O universo tem senso de humor.',
+ q:['Atchim. Tem girassol no estofado. Atchim.','Terra, óleo e feno. Vou morrer aqui.','Riram do meu espirro. Eu nem tinha começado.','Meu nariz não está coçando. Nada cresce lá. Nada.'],
+ c1:['Caleb assoa o nariz numa folha de couve. "Minha mãe é a natureza inteira, e eu sou alérgico a ela. Escreve isso na minha lápide."',['"Você cuida da horta mesmo assim."','Ele fica quieto. "Tomate não tem culpa", diz, por fim.',2],['Oferecer um lenço','"Meu herói." Ele destrói o lenço em um segundo.',1]],
+ c2:'"Uma vez espirrei, e floresceu um campo inteiro", conta ele. "Em janeiro. Chorei meia hora. Metade era alergia."',ac:'O espirro de Caleb derruba a parede. Ele estava encostado nela.',fim:'Caleb lhe dá um tomate. É dezembro. É o melhor tomate da sua vida.'},
+priya:{n:'Priya Raman',g:'f',d:'atena',a:'agi',novo:1,sk:['Improviso','ad',2],b:'Filha de Atena, 16 anos, odeia planos. Os irmãos dizem que é uma fase.',
+ q:['Plano: não ter plano. Já funcionou duas vezes. Em sete.','Se eu pular dali para ali... melhor não pensar.','Ele espera uma piada pronta. Não tenha uma.','Está bem. Desta vez eu pensei. Não gostei. Vamos.'],
+ c1:['Priya joga xadrez contra si mesma e está perdendo. "Lá no chalé, todo mundo enxerga vinte jogadas à frente. Eu só vejo a próxima. Mas vejo muito bem."',['Derrubar o rei dela com um peteleco','Ela arregala os olhos. "Dá para fazer isso?" Ri até soluçar.',2],['"Talvez uma jogada baste."','"Fala isso para minha irmã", ela resmunga, contente.',1]],
+ c2:'"Planejei uma coisa uma única vez", diz ela. "Contar ao meu pai que eu o amava. Ensaiei tanto que ele viajou antes. Agora eu digo na hora." Pausa. "Gosto de estar nesta missão com você. Pronto. Viu?"',ac:'Priya improvisa um salto. O pouso também foi improvisado.',fim:'Priya organiza uma festa surpresa. Tão surpresa que nem ela sabia.'},
+zeke:{n:'Zeke Amari',g:'m',d:'hermes',a:'agi',novo:1,sk:['Atalho errado','d',9],b:'Entregador, 16 anos, filho de Hermes. Sempre se perde. Sempre chega.',
+ q:['Fiz entrega aqui uma vez. Eles comeram a bicicleta.','GPS diz para virar à esquerda no palanque.','Já me perdi neste camarim. Em Boston. Não sei explicar.','É aqui. Primeira vez na vida que acho um endereço de primeira. Odeio isso.'],
+ c1:['Zeke vira o mapa de cabeça para baixo. "Filho do deus das estradas, e eu me perco no corredor de casa."',['"Você sempre chega."','"Chego", ele admite, devagar. "É. Eu chego." Guarda o mapa.',2],['Virar o mapa do lado certo','"Assim eu não entendo nada", ele reclama.',1]],
+ c2:'"Tenho um pacote que nunca entreguei", conta ele. "Uma carta da minha mãe para o meu pai. O endereço é só um nome. Um dia eu me perco no lugar certo."',ac:'Zeke puxa você por um atalho e só um dos dois sai inteiro do outro lado. Não é ele.',fim:'Zeke se perde a caminho do refeitório e volta com pizza de Nova Jersey.'},
+ines:{n:'Inês Falcão',g:'f',d:'nemesis',a:'ast',novo:1,sk:['Nota promissória','vu',3],b:'Filha de Nêmesis, 16 anos. Anota toda dívida, inclusive as de gratidão.',
+ q:['Ele deve a uma deusa há três mil anos. Imagine os juros.','Falsidade ideológica contra Zeus. Pena: raio.','Ele cobra dos outros o que não paga em casa.','Está tudo no caderno. O que ela tomou. O que lhe tomaram. As duas colunas.'],
+ c1:['Inês anota algo no caderninho. "Você me passou o sal. Três de dezembro. Fico devendo."',['"Amigos não precisam anotar."','Ela risca a linha, com a mão um pouco trêmula. "Vou tentar."',2],['"Cobro em batata frita."','"Aceito os termos." Ela carimba. Ela tem um carimbo.',1]],
+ c2:'"Comecei o caderno para lembrar quem me fez mal", diz Inês. "Aí sobrou página." Ela lhe mostra. São só gentilezas. Meses delas.',ac:'Inês cobra a dívida do monstro no pior momento possível, e ele paga à vista.',fim:'Inês arranca a página com o seu nome e a rasga. "Quites", mente ela, sorrindo.'}
+};
+
+/* inimigos: in = intenções [tipo, texto]; h golpe, H pesado, b drena fôlego, c cura */
+const MON={
+crocota:{n:'Crocota',m:'batalha',hp:22,def:10,at:3,d:[1,6,0],w:8,tx:'Um bicho entre lobo e hiena, sem gengiva e sem vergonha, que chama você pelo nome.',my:'Plínio jurava que a crocota aprende o nome das vítimas para atraí-las. Ela não vira o pescoço: ataque de lado.',in:[['h','arreganha os dentes'],['h','ri com a sua própria risada'],['H','se agacha para saltar']]},
+treino:{n:'Boneco de treino nº 8',m:'batalha',hp:30,def:11,at:4,d:[1,6,1],w:9,tx:'Autômato de bronze com avental. Alguém escreveu "NÃO USAR" na testa dele.',my:'O parafuso do joelho esquerdo está solto. O bilhete na testa explica por quê.',in:[['h','gira um braço'],['H','apita. Isso nunca é bom'],['h','range na sua direção']]},
+espantalho:{n:'Espantalho de Limos',m:'batalha',hp:36,def:11,at:5,d:[1,8,2],w:10,tx:'Um espantalho com fome. Limos, a própria Fome, esqueceu alguns deles pelo caminho.',my:'Palha seca. Você está pensando em fogo. Pense mais.',in:[['h','estende as mãos de palha'],['b','suspira, e sua barriga ronca'],['H','desce da estaca']]},
+erisicton:{n:'Erisícton, o rei da fome',m:'chefe',hp:56,def:12,at:6,d:[1,10,2],w:12,boss:1,tx:'Coroa de papel, guardanapo no pescoço e uma boca que não para de crescer.',my:'Ele derrubou o bosque de Deméter e foi condenado à fome sem fim. Quanto mais come, mais fraco fica: faça-o morder o que não alimenta.',in:[['h','investe com um garfo do tamanho de um remo'],['c','devora uma mesa inteira'],['H','abre a boca. Ela não para de abrir'],['b','aspira o ar da sala']]},
+salmoneu:{n:'Salmoneu, o Rei do Trovão',m:'chefe',hp:70,def:13,at:8,d:[1,12,3],w:12,boss:1,tx:'Barba colada, capa de lantejoula, tochas a gasolina. O caminhão se chama ZEUS II.',my:'Em Élis, ele arrastava caldeirões para imitar trovão. O barulho é tudo o que ele tem. Tire o som e o rei encolhe.',in:[['h','arremessa um raio de papelão com pregos'],['H','acelera o ZEUS II'],['h','bate nos caldeirões'],['b','aumenta o volume até seus dentes doerem']]},
+mascaras:{n:'A Plateia Difícil',m:'batalha',hp:76,def:13,at:9,d:[2,6,3],w:13,boss:1,tx:'Duzentas máscaras de teatro sem ninguém atrás. Todas já ouviram essa.',my:'São críticas que Momo nunca engoliu. Máscara só tem frente: quem ri de si mesmo passa por trás.',in:[['h','vaia, e a vaia corta'],['b','boceja em coro'],['H','atira tomates de bronze'],['h','sussurra um defeito seu']]},
+alcateia:{n:'Alcateia de crocotas',m:'chefe',hp:90,def:14,at:10,d:[2,8,3],w:13,boss:1,tx:'Dezenas de olhos no estacionamento. Elas falam com vozes de gente que você ama.',my:'Todas obedecem à mesma voz, que vem de longe. Cubra os ouvidos e siga só os olhos.',in:[['h','ataca pelos dois lados'],['b','chama por você com a voz de casa'],['H','salta inteira, como uma onda'],['h','morde e recua']]},
+telefonista:{n:'Telefonista de Bronze',m:'chefe',hp:86,def:14,at:11,d:[2,8,3],w:14,boss:1,tx:'Uma mulher de bronze com oito braços, ligando e desligando cabos que são vozes.',my:'Cada cabo é uma conversa interrompida. Arranque o plugue da nuca: é a única ligação dela.',in:[['h','estala um cabo como chicote'],['b','pede que você aguarde na linha'],['H','ergue os oito braços'],['c','reconecta os próprios cabos']]},
+feme:{n:'Feme, a Voz',m:'final',hp:128,def:15,at:12,d:[2,10,4],w:16,boss:1,tx:'Asas cobertas de olhos, bocas e ouvidos. Cada pena sussurra o nome de alguém.',my:'Ela cresce enquanto falam dela. Só diminui diante de quem a escuta de verdade.',in:[['h','diz o nome de um campista, e a sílaba corta'],['b','repete tudo o que você já disse com medo'],['H','respira fundo. Toda a casa respira junto'],['h','bate as asas'],['c','ouve o mundo falar dela']]}};
+/* ===== SOM: tudo sintetizado na hora, músicas originais ===== */
+const Som=(()=>{let c,mus,fx,eco,tm,pos=0,prox=0,atual='',cf={m:1,f:1};
+const N=null,hz=n=>440*2**((n-69)/12);
+/* lead/base: notas MIDI por semicolcheia; bat: b=bumbo c=caixa h=prato */
+const T={
+calma:{bpm:76,o:'triangle',v:.11,l:[62,N,69,N,65,N,74,N,72,N,69,N,65,N,N,N,60,N,67,N,64,N,72,N,69,N,67,N,64,N,N,N,58,N,65,N,62,N,70,N,69,N,65,N,62,N,N,N,57,N,64,N,69,N,67,N,64,N,62,N,N,N,N,N],b:[38,36,34,33],bat:''},
+tensao:{bpm:64,o:'sine',v:.09,l:[N,N,N,N,62,N,N,63,N,N,N,N,N,N,N,N,N,N,57,N,N,N,N,N,58,N,N,N,N,N,N,N],b:[26,26,27,26],bat:'b..b............b..b............',pad:1},
+batalha:{bpm:132,o:'square',v:.045,l:[62,N,62,65,N,62,69,N,67,N,65,N,63,65,62,N,62,N,62,65,N,69,70,N,69,N,67,65,63,N,62,N,67,N,67,70,N,67,74,N,72,N,70,N,69,70,67,N,69,N,67,65,N,63,65,N,62,N,N,57,60,N,62,N],b:[38,38,43,38],bat:'b..hc.b.b..hc.hh',puls:1},
+chefe:{bpm:148,o:'sawtooth',v:.035,l:[57,N,58,57,N,64,N,63,57,N,58,57,69,N,68,N,57,N,58,57,N,64,N,65,64,63,61,58,57,N,N,N,60,N,61,60,N,67,N,66,60,N,61,60,72,N,70,N,69,N,68,N,64,N,63,N,61,N,58,N,57,N,N,N],b:[33,33,36,32],bat:'b.hbc.h.b.bhc.hc',puls:1},
+final:{bpm:92,o:'triangle',v:.1,l:[62,N,N,N,69,N,N,70,N,N,69,N,65,N,N,N,63,N,N,N,70,N,N,72,N,N,70,N,67,N,N,N,62,N,N,N,74,N,N,72,N,N,70,N,69,N,N,N,67,N,65,N,63,N,N,N,62,N,N,N,N,N,N,N],b:[38,39,34,33],bat:'b.....b.c.......',puls:1,pad:1},
+fim:{bpm:66,o:'triangle',v:.11,l:[65,N,N,69,N,N,72,N,74,N,N,72,N,N,69,N,67,N,N,70,N,N,69,N,65,N,N,N,N,N,N,N,62,N,N,65,N,N,69,N,70,N,N,69,N,N,67,N,65,N,N,N,64,N,N,N,65,N,N,N,N,N,N,N],b:[41,36,34,41],bat:'',pad:1}};
+function nota(f,t,d,o,v,dst,f2){const x=c.createOscillator(),g=c.createGain();x.type=o;x.frequency.setValueAtTime(f,t);if(f2)x.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);x.connect(g);g.connect(dst);x.start(t);x.stop(t+d+.05)}
+function ruido(t,d,v,fr,dst,tp='bandpass'){const n=Math.max(1,c.sampleRate*d|0),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const s=c.createBufferSource(),q=c.createBiquadFilter(),g=c.createGain();s.buffer=b;q.type=tp;q.frequency.value=fr;g.gain.value=v;s.connect(q);q.connect(g);g.connect(dst);s.start(t)}
+function passo(){if(!c||!atual)return;const k=T[atual],dt=60/k.bpm/4;if(prox<c.currentTime)prox=c.currentTime+.05;while(prox<c.currentTime+.35){const i=pos%k.l.length,cp=(pos/16|0)%k.b.length,n=k.l[i];
+ if(n)nota(hz(n),prox,dt*(k.puls?1.8:5),k.o,k.v,eco);
+ if(k.puls){if(pos%2===0)nota(hz(k.b[cp]+(pos%8===6?12:0)),prox,dt*1.7,'sawtooth',.05,mus)}else if(pos%8===0)nota(hz(k.b[cp]+12),prox,dt*8,'triangle',.09,mus);
+ if(k.pad&&pos%16===0){nota(hz(k.b[cp]+24),prox,dt*17,'sine',.05,mus);nota(hz(k.b[cp]+31),prox,dt*17,'sine',.035,mus)}
+ const z=k.bat[pos%k.bat.length];if(z==='b')nota(120,prox,.16,'sine',.3,mus,42);if(z==='c')ruido(prox,.12,.12,1800,mus);if(z==='h')ruido(prox,.04,.05,7000,mus,'highpass');
+ pos++;prox+=dt}}
+return{cf,
+ liga(){if(!c){try{c=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}mus=c.createGain();fx=c.createGain();fx.connect(c.destination);mus.connect(c.destination);eco=c.createGain();const d=c.createDelay(1),r=c.createGain();d.delayTime.value=.33;r.gain.value=.3;eco.connect(mus);eco.connect(d);d.connect(r);r.connect(d);r.connect(mus);tm=setInterval(passo,90);this.aj()}if(c.state==='suspended')c.resume().catch(()=>{})},
+ aj(){if(!c)return;mus.gain.setTargetAtTime(cf.m?.8:0,c.currentTime,.08);fx.gain.value=cf.f?.9:0},
+ toca(n){if(atual===n||!T[n])return;atual=n;pos=0;prox=0},
+ pausa(b){if(!c)return;b?c.suspend():c.resume()},
+ e(n){if(!c||!cf.f)return;const t=c.currentTime+.01,s=(a,p,d,o,v)=>a.forEach((x,i)=>nota(hz(x),t+i*p,d,o,v,fx));
+ ({toque:()=>nota(520,t,.05,'triangle',.07,fx),dado:()=>{for(let i=0;i<7;i++)ruido(t+i*.075+Math.random()*.02,.035,.4,2200+Math.random()*1800,fx)},
+ ok:()=>s([69,74,78],.08,.3,'triangle',.16),no:()=>s([58,55,50],.12,.35,'triangle',.16),crit:()=>s([69,74,78,81,86],.06,.4,'square',.06),
+ golpe:()=>{ruido(t,.14,.5,700,fx);nota(150,t,.16,'sine',.35,fx,50)},dor:()=>{ruido(t,.2,.4,300,fx,'lowpass');nota(190,t,.25,'sawtooth',.12,fx,70)},erro:()=>ruido(t,.16,.18,3200,fx),
+ poder:()=>{nota(220,t,.5,'sawtooth',.08,fx,880);s([74,81,86],.07,.5,'sine',.13)},cura:()=>s([72,76,79,84],.07,.45,'sine',.14),item:()=>s([79,84],.07,.25,'triangle',.14),ouro:()=>s([88,93],.06,.2,'square',.05),
+ nivel:()=>s([62,65,69,74,77,81],.09,.6,'triangle',.16),reclama:()=>{s([50,57,62,69,74,81],.16,1.6,'sine',.15);ruido(t,1.2,.1,900,fx)},morte:()=>{s([57,56,53,45],.38,1.4,'triangle',.18);nota(1800,t+1.6,.05,'square',.1,fx)},
+ fio:()=>{nota(1400,t,.9,'sine',.1,fx,200);ruido(t+.9,.05,.4,4000,fx)},buzina:()=>s([72,76,74,79,76,72,74],.13,.18,'square',.045)}[n]||(()=>{}))()}}})();
+document.addEventListener('visibilitychange',()=>Som.pausa(document.hidden));
+
+/* ===== ARTE: uma cena por lugar ===== */
+const Arte=(()=>{const est=(s,n=26)=>{let r='';for(let i=0;i<n;i++){const x=(i*97+s*31)%400,y=(i*53+s*17)%95;r+=`<circle cx="${x}" cy="${y}" r="${i%5?.7:1.3}" fill="#f6dcd2" opacity="${.4+i%4*.15}"/>`}return r};
+const ceu=(a,b)=>`<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="220" fill="url(#g)"/>`;
+const mata=(y,c,h=30)=>{let d=`M0 220V${y}`;for(let x=0;x<=400;x+=20)d+=`L${x+5} ${y-h*(.6+(x*7%11)/16)}L${x+10} ${y-4}L${x+20} ${y}`;return`<path d="${d}V220z" fill="${c}"/>`};
+const cam=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 6h52v30H0z" fill="#f1c9bd"/><path d="M52 14h16l9 12v10H52z" fill="#d8573f"/><path d="M56 18h11l6 8H56z" fill="#9fdccc"/><path d="M0 24h52v5H0z" fill="#d8573f"/><path d="M10 6l4-12h8l4 12z" fill="#6fd0b8"/><circle cx="18" cy="-8" r="6" fill="#fff0ea"/><circle cx="14" cy="37" r="6" fill="#140a0f"/><circle cx="61" cy="37" r="6" fill="#140a0f"/><path d="M77 28l40 -4v14z" fill="#ffd9a8" opacity=".35"/></g>`;
+const V={
+titulo:()=>ceu('#2a1022','#a13f3a')+est(1,40)+`<path d="M0 220V150Q90 110 200 140T400 128V220z" fill="#45192a"/>`+mata(168,'#2d101d',42)+`<g transform="translate(-62 14)"><path d="M330 150V26l7-14 7 14V150z" fill="#1d4a43"/><path d="M337 40l-26 20M337 40l26 20M337 66l-34 26M337 66l34 26" stroke="#3b8877" stroke-width="2"/><g fill="none" stroke="#6fd0b8" stroke-width="1.500"><path d="M322 20a18 18 0 010-20M352 20a18 18 0 000-20M313 28a30 30 0 010-36M361 28a30 30 0 000-36" opacity=".7"/></g></g><path d="M0 220V186Q120 160 210 182T400 178V220z" fill="#1c0f15"/><g class="fag"><path d="M128 186c-20-14-14-34-2-46 0 12 6 14 8 6 2-12-2-20 6-32 2 18 20 24 20 44 0 14-6 22-14 28z" fill="#ff8559"/><path d="M134 186c-8-8-6-18 2-26 2 8 10 10 10 18 0 4-2 6-4 8z" fill="#ffd9a8"/></g><path d="M116 190l44-6M118 184l42 8" stroke="#6b3324" stroke-width="5" stroke-linecap="round"/><g fill="#1c0f15"><circle cx="92" cy="168" r="6"/><path d="M82 196q0-22 10-22t11 22z"/><circle cx="186" cy="166" r="6"/><path d="M175 196q0-24 11-24t11 24z"/><circle cx="206" cy="174" r="5"/><path d="M198 198q0-18 8-18t8 18z"/></g><g fill="#ffd9a8" font-family="Marcellus,serif" font-size="11"><text x="150" y="104" opacity=".9">ΘΕΟ</text><text x="188" y="78" opacity=".7">ΑΝΑ</text><text x="222" y="56" opacity=".55">ΛΕΟΝ</text></g>`,
+fogo:()=>ceu('#2a1022','#6d2a35')+est(2)+mata(150,'#3a1525',46)+mata(178,'#241019',34)+`<path d="M0 220v-28q200-20 400 0v28z" fill="#e9d6d4"/><path d="M0 220v-16q200-14 400 2v14z" fill="#c9aeb3"/><g class="fag" transform="translate(66 6)"><path d="M128 186c-20-14-14-34-2-46 0 12 6 14 8 6 2-12-2-20 6-32 2 18 20 24 20 44 0 14-6 22-14 28z" fill="#ff8559"/><path d="M134 186c-8-8-6-18 2-26 2 8 10 10 10 18 0 4-2 6-4 8z" fill="#ffd9a8"/></g><path d="M182 196l44-6M184 190l42 8" stroke="#6b3324" stroke-width="5" stroke-linecap="round"/>`,
+estrada:()=>ceu('#35162b','#d8694c')+est(3,14)+`<path d="M0 220v-70q100-14 200-4t200-8v82z" fill="#5a2434"/><path d="M0 220v-44h400v44z" fill="#1c0f15"/><path d="M0 198h40M70 198h40M140 198h40M210 198h40M280 198h40M350 198h40" stroke="#f6dcd2" stroke-width="3"/><path d="M40 178V96M30 104h20M300 178V86M290 94h20M40 98q130 34 260-10" stroke="#2d101d" stroke-width="3" fill="none"/>`+cam(140,140,1.3),
+neve:()=>ceu('#140d1c','#5d3550')+est(5,40)+mata(150,'#2d1a2c',50)+mata(172,'#1c0f15',40)+`<path d="M0 220v-46q200-18 400 0v46z" fill="#cfc0c9"/><path d="M0 220v-20h400v20z" fill="#8f7c8c"/><path d="M214 196v-54q0-8 8-8h116q10 0 12 10l6 30v22z" fill="#a83227"/><path d="M224 144h24v20h-24zM254 144h24v20h-24zM284 144h24v20h-24zM318 144h24l5 22h-29z" fill="#ffd9a8"/><circle cx="240" cy="197" r="10" fill="#140a0f"/><circle cx="326" cy="197" r="10" fill="#140a0f"/><g fill="#1c0f15"><circle cx="150" cy="164" r="6"/><path d="M140 200q0-32 10-32t10 32z"/><circle cx="172" cy="178" r="5"/><path d="M164 202q0-20 8-20t8 20z"/></g><g fill="#6fd0b8"><circle cx="70" cy="166" r="2.5"/><circle cx="80" cy="166" r="2.5"/></g>`,
+buffet:()=>ceu('#1e2b2d','#9b3a34')+est(4,12)+`<path d="M60 190V96h280v94z" fill="#f1c9bd"/><path d="M48 98l24-26h256l24 26z" fill="#a83227"/><path d="M80 118h64v40H80zM160 118h80v72h-80zM256 118h64v40h-64z" fill="#ffd9a8"/><path d="M200 118v72" stroke="#a83227" stroke-width="3"/><path d="M118 70V24h164v46z" fill="#1c0f15"/><text x="200" y="54" text-anchor="middle" font-family="Marcellus,serif" font-size="25" fill="#ff8559">À VONTADE</text><path d="M96 40v-22M92 18v10q4 4 8 0V18M304 40V16q-8 4-6 14z" stroke="#6fd0b8" stroke-width="3" fill="none"/><path d="M0 220v-30h400v30z" fill="#2d101d"/>`,
+arena:()=>ceu('#1c1230','#7b2b4a')+`<path d="M0 0l110 170H60zM400 0L290 170h50z" fill="#ffd9a8" opacity=".22"/><path d="M0 150q200-40 400 0v70H0z" fill="#3a1525"/>`+Array.from({length:60},(_,i)=>`<circle cx="${i*7}" cy="${142-(i%2)*6-Math.sin(i/19)*22}" r="4" fill="${['#f1c9bd','#6fd0b8','#d8573f'][i%3]}"/>`).join('')+`<path d="M0 220v-34q200-24 400 0v34z" fill="#8a5038"/><path d="M128 146l14-28h62l22 22h44v22H128z" fill="#6fd0b8"/><path d="M150 122h48l14 18h-66z" fill="#1c0f15"/><path d="M168 158l16-26-4 16h12l-18 26 4-16z" fill="#ffe08a"/><g fill="#140a0f"><circle cx="156" cy="178" r="26"/><circle cx="246" cy="178" r="26"/></g><g fill="#cdb3b4"><circle cx="156" cy="178" r="10"/><circle cx="246" cy="178" r="10"/></g>`,
+palco:()=>`<rect width="400" height="220" fill="#3d0f1d"/>`+Array.from({length:14},(_,i)=>`<path d="M${i*30} 0h15v190h-15z" fill="#5a1628"/>`).join('')+`<path d="M200 0L120 190h160z" fill="#ffe3cf" opacity=".25"/><ellipse cx="200" cy="190" rx="86" ry="12" fill="#ffe3cf" opacity=".55"/><path d="M0 190h400v30H0z" fill="#1c0f15"/><path d="M200 190V108" stroke="#140a0f" stroke-width="4"/><path d="M182 192h36" stroke="#140a0f" stroke-width="6" stroke-linecap="round"/><ellipse cx="200" cy="100" rx="8" ry="12" fill="#6fd0b8"/><g transform="translate(60 40)"><path d="M0 0q28 12 56 0v34q-6 34-28 38Q6 68 0 34z" fill="#f1c9bd"/><path d="M12 22q6-6 12 0M32 22q6-6 12 0M14 42q14 18 28 0z" stroke="#3d0f1d" stroke-width="3" fill="#3d0f1d"/></g><g transform="translate(284 40)"><path d="M0 0q28 12 56 0v34q-6 34-28 38Q6 68 0 34z" fill="#6fd0b8"/><path d="M12 26q6-6 12 0M32 26q6-6 12 0" stroke="#3d0f1d" stroke-width="3" fill="none"/><path d="M16 54q12-14 24 0" stroke="#3d0f1d" stroke-width="4" fill="none"/></g>`,
+galo:()=>ceu('#0f1a22','#33222f')+est(6,30)+`<path d="M0 220v-34h400v34z" fill="#140a0f"/><path d="M90 188v-62q0-14 14-14h192q14 0 14 14v62z" fill="#c4d8d4"/><path d="M90 160h220v8H90z" fill="#d8573f"/><path d="M104 126h52v28h-52zM166 126h68v62h-68zM244 126h52v28h-52z" fill="#ffd9a8"/><path d="M200 112V70" stroke="#cdb3b4" stroke-width="4"/><path d="M176 70q-4-26 18-26 2-14 14-12l8 6-8 4q14 12 4 28z" fill="#ff8559"/><path d="M200 30l4-8 4 8 4-6v10z" fill="#d8573f"/><g fill="#6fd0b8">${[20,34,56,72,330,346,368,384].map((x,i)=>`<circle cx="${x}" cy="${180+i%3*6}" r="2"/>`).join('')}</g>`,
+casa:()=>ceu('#10090f','#1d4a43')+est(7,18)+`<path d="M0 220v-30q200-18 400 0v30z" fill="#140a0f"/><path d="M110 196V84l90-34 90 34v112z" fill="#2c665b"/><path d="M200 50l90 34v112h-90z" fill="#1f5148"/><path d="M196 52V-10h8v62z" fill="#6fd0b8"/>`+Array.from({length:40},(_,i)=>`<path d="M${120+i%8*21} ${96+(i/8|0)*19}h11v12h-11z" fill="${i%7===3?'#ff8559':'#0c1f1c'}"/>`).join('')+`<g fill="none" stroke="#6fd0b8" opacity=".5">${[20,40,60,80].map(r=>`<circle cx="200" cy="-4" r="${r}"/>`).join('')}</g>`,
+fio:()=>`<rect width="400" height="220" fill="#0e070b"/><path d="M0 120Q100 90 190 118" stroke="#6fd0b8" stroke-width="2" fill="none"/><path d="M190 118q50 16 210-10" stroke="#6fd0b8" stroke-width="2" fill="none" opacity=".45"/><g stroke="#f6ebe6" stroke-width="4" fill="none"><path d="M178 60l26 70M222 60l-26 70"/><circle cx="172" cy="46" r="14"/><circle cx="228" cy="46" r="14"/></g>`,
+manha:()=>ceu('#ffb091','#ffe3cf')+`<circle cx="200" cy="146" r="40" fill="#fff6ee"/><path d="M0 220v-60q90-30 200-6t200-14v80z" fill="#b8606a"/>`+mata(186,'#5a2434',38)+`<path d="M0 220v-24q200-18 400 0v24z" fill="#fff0ea"/>`};
+return n=>{const f=V[n]||V.fogo;document.getElementById('arte').innerHTML=f()}})();
+/* ===== MOTOR ===== */
+const $=i=>document.getElementById(i),rnd=n=>1+Math.floor(Math.random()*n),pega=a=>a[Math.floor(Math.random()*a.length)],mist=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.floor(Math.random()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S={};let G=null;
+const Mem={ler(k,p){try{return JSON.parse(localStorage.getItem(k))??p}catch(e){return p}},gravar(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){this.falha=1}}};
+let META=Mem.ler('avnc_meta',{reliquias:[],caidos:[],finais:{},som:{m:1,f:1},fs:18}),SLOTS=Mem.ler('avnc_saves',[null,null,null]);
+Object.assign(Som.cf,META.som);
+const salvaMeta=()=>Mem.gravar('avnc_meta',META);
+const salvar=()=>{if(!G)return;SLOTS[G.slot]=G;Mem.gravar('avnc_saves',SLOTS)};
+/* texto: [o|a] concorda com o jogador; {n} nome */
+const tx=s=>s.replace(/\[([^|\]]*)\|([^\]]*)\]/g,(_,a,b)=>G&&G.g==='f'?b:a).replace(/\{n\}/g,()=>esc(G?.nome||'')).replace(/\{Pai\}/g,()=>DEUS[G.deus].n).replace(/\{pai\}/g,()=>(DEUS[G.deus].s==='f'?'sua mãe':'seu pai')+' '+DEUS[G.deus].n);
+const par=s=>tx(s).split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).map(p=>p[0]==='<'&&!/^<(b|i|em)\b/.test(p)?p:`<p>${p}</p>`).join('');
+
+/* --- ficha --- */
+const novo=slot=>({v:1,slot,nome:'',g:'m',deus:null,at:{for:1,agi:1,ast:1,pre:1,esp:1},nv:1,hp:30,br:10,can:0,fer:[],def:null,ru:0,ouro:12,inv:{ambrosia:2,nectar:1},arma:{id:'espada',up:0},arm:null,amu:null,grupo:[],pool:[],af:{},fl:{},cena:'criar',cap:'Prólogo',via:null,fio:0,mx:0,rel:null,pro:[],msg:[],st:{t:0,l:0,q:0},ev:[]});
+const hpM=()=>24+G.at.for*2+G.nv*6-G.mx-(G.fer.length>2?4:0),brM=()=>8+G.at.esp+(ITEM[G.arm]?.br||0);
+const pCan=()=>G.can>=6?-2:G.can>=3?-1:0;
+const mod=(a,luta)=>{let m=G.at[a]+pCan()-G.fer.filter(f=>f[1]===a).length;const i=ITEM[G.amu];if(i&&(i.at===a||i.at2===a))m++;if(G.rel&&G.rel.a===a)m++;if(!luta&&G.deus&&DEUS[G.deus].pas[1]===a)m+=2;return m};
+const defe=()=>10+Math.floor(G.at.agi/2)+(ITEM[G.arm]?.def||0);
+const ok=()=>G.grupo.filter(p=>p.e<2),gt=p=>GENTE[p.id],pr=p=>gt(p).n.split(' ')[0],af=id=>G.af[id]||0;
+const nota=(m,r)=>G.msg.push([m,r?1:0]);
+const dar=(i,n=1)=>{G.inv[i]=(G.inv[i]||0)+n;nota('Recebeu: '+ITEM[i].n+(n>1?' ×'+n:''))};
+const tira=i=>{if(--G.inv[i]<=0)delete G.inv[i]};
+const ouro=n=>{if(n>0&&G.deus&&DEUS[G.deus].pas[2]==='ouro')n=Math.ceil(n*1.3);G.ouro=Math.max(0,G.ouro+n);nota((n>0?'+':'−')+Math.abs(n)+' dracmas',n<0)};
+const cansa=n=>{const a=G.can;G.can=Math.max(0,Math.min(8,G.can+n));if(G.can!==a)nota('Cansaço '+(n>0?'+':'−')+Math.abs(G.can-a),n>0)};
+const cura=n=>{const a=G.hp;G.hp=Math.min(hpM(),G.hp+n);if(G.hp>a)nota('Vida +'+(G.hp-a))};
+const machuca=n=>{const a=G.hp;G.hp=Math.max(1,G.hp-n);nota('Vida −'+(a-G.hp),1)};
+const ruina=n=>{G.ru=Math.max(0,G.ru+n);nota('Ruína '+(n>0?'+':'−')+Math.abs(n),n>0)};
+const afin=(id,n)=>{G.af[id]=Math.max(-2,Math.min(8,af(id)+n));if(n)nota((n>0?'Laço mais forte com ':'Laço abalado com ')+GENTE[id].n.split(' ')[0],n<0)};
+const todos=n=>ok().forEach(p=>afin(p.id,n));
+const fere=()=>{if(G.fer.length>=3)return;const f=pega(FERI.filter(x=>!G.fer.some(y=>y[0]===x[0])));G.fer.push(f);nota(`Ferimento: ${f[0]} (${AT[f[1]]} −1)`,1);G.hp=Math.min(G.hp,hpM())};
+const trata=()=>{const f=G.fer.shift();if(f)nota('Tratado: '+f[0])};
+const descansa=()=>{G.hp=hpM();G.br=brM();cansa(-2);G.sup=0;G.srt=0};
+const acid=p=>{p.e++;if(p.e===1)nota(pr(p)+' se machucou, mas continua',1);else{G.fl.saiu=1;nota(gt(p).ac+' Volta para o acampamento.',1)}};
+/* falas do grupo: c = capítulo 0..3 */
+const fala=(c,i=0)=>{const p=ok()[i];return p?`"${gt(p).q[c]}", diz ${pr(p)}.`:''};
+const com=(i,f)=>{const p=ok()[i];return p?f(pr(p),gt(p),p):''};
+
+/* --- navegação --- */
+function ir(id){if(!S[id]){console.error('cena ausente',id);return}G.cena=id;G.st.q++;const s=S[id];if(s.cap)G.cap=s.cap;if(s.in)s.in();G.hp=Math.min(G.hp,hpM());G.br=Math.min(G.br,brM());salvar();mostra()}
+function mostra(){document.body.classList.remove('tit');document.body.classList.toggle('lut',G.cena==='@luta');fecha();if(G.cb&&G.cena==='@luta'){Arte(G.vis||'fogo');window.scrollTo(0,0);return telaLuta()}const s=S[G.cena];$('cap').textContent=G.cap;Som.toca(s.m||'calma');Arte(s.v||'fogo');
+ const ops=(s.o?s.o():[]).filter(Boolean),ns=G.msg;
+ $('palco').innerHTML=(s.h?`<h2>${tx(s.h)}</h2>`:'')+(ns.length?`<ul class="not">${ns.map(m=>`<li class="${m[1]?'r':''}">${esc(m[0])}</li>`).join('')}</ul>`:'')+par(s.t())+(s.x?s.x():'')+`<div class="ops"></div>`;
+ botoes($('palco').querySelector('.ops'),ops);if(s.pos)s.pos();barra();window.scrollTo(0,0)}
+function botoes(el,ops){ops.forEach(o=>{const b=document.createElement('button');const ch=o.a?chance(o):null;b.innerHTML=tx(o.t)+(o.a?`<small>${AT[o.a]} ${o.d}, chance de ${ch.p}%${ch.aj?` (ajuda de ${ch.aj})`:''}</small>`:'')+(o.s?`<small>${tx(o.s)}</small>`:'');if(o.k)b.className=o.k;if(o.off)b.disabled=true;b.onclick=()=>{b.disabled=true;Som.e('toque');escolhe(o)};el.append(b)})}
+function escolhe(o){G.msg=[];if(o.a)return teste(o);if(o.fx)o.fx();if(o.cb)return luta(o.cb,o.go);if(o.nv)return sobe(o.go);if(o.go==='@cb'){G.cena='@luta';intenta();salvar();return mostra()}if(o.go)ir(typeof o.go==='function'?o.go():o.go)}
+function chance(o){const aju=ok().find(p=>gt(p).a===o.a),b=mod(o.a)+(aju?2:0)+(o.b||0);return{b,aj:aju&&pr(aju),p:Math.max(5,Math.min(95,(21+b-o.d)*5))}}
+function dlg(h,cl=''){const d=$('dlg');d.id='dlg';d.className=cl;d.innerHTML=h;if(!d.open)d.showModal();return d}
+function fecha(){const d=$('dlg');if(d.open)d.close()}
+$('dlg').addEventListener('cancel',e=>{if(e.target.dataset.trava)e.preventDefault()});
+function teste(o){const c=chance(o),d=rnd(20),tot=d+c.b,ps=d===20||(d!==1&&tot>=o.d);G.st.t++;Som.e('dado');
+ const D=dlg(`<div id="dado"><h3>Teste de ${AT[o.a]}</h3><div class="d">${rnd(20)}</div><p class="s" id="dt">Precisa de ${o.d}</p><div class="ops" id="dop"></div></div>`);D.dataset.trava=1;
+ const e=D.querySelector('.d');let n=0;const fim=()=>{e.textContent=d;$('dado').className=ps?'ok':'no';$('dado').querySelector('h3').textContent=ps?(d===20?'Acerto crítico':'Conseguiu'):(d===1?'Desastre':'Falhou');$('dt').textContent=`${d} ${c.b<0?'−':'+'} ${Math.abs(c.b)} = ${tot}, contra ${o.d}`;Som.e(ps?(d===20?'crit':'ok'):'no');
+  const seg=()=>{delete D.dataset.trava;fecha();if(o.fx)o.fx();if(!ps&&rnd(3)===1)cansa(1);{const q=ps?o.ok:o.no;ir(typeof q==='function'?q():q)}},rep=()=>{fecha();teste(o)},l=[{t:'Continuar',f:seg}];
+  if(!ps&&G.inv.moeda)l.push({t:'Rolar de novo',s:'Gasta a Moeda de duas caras',f:()=>{tira('moeda');rep()}});
+  if(!ps&&DEUS[G.deus]?.pas[2]==='sorte'&&!G.srt)l.push({t:'Rolar de novo',s:'Sorte de principiante, uma vez entre descansos',f:()=>{G.srt=1;rep()}});
+  l.forEach(x=>{const b=document.createElement('button');b.innerHTML=x.t+(x.s?`<small>${x.s}</small>`:'');b.onclick=x.f;$('dop').append(b)});$('dop').firstChild.focus()};
+ if(window.RAPIDO||matchMedia('(prefers-reduced-motion:reduce)').matches)fim();else{const t=setInterval(()=>{e.textContent=rnd(20);if(++n>9){clearInterval(t);fim()}},65)}}
+function barra(){const b=(n,v,m,c)=>`<div>${n} <b>${v}/${m}</b><div class="bar" style="--c:${c}"><i style="width:${Math.max(0,v/m*100)}%"></i></div></div>`;$('barra').innerHTML=b('Vida',G.hp,hpM(),'#ff8559')+b('Fôlego',G.br,brM(),'#6fd0b8')+b('Cansaço',G.can,8,'#d9b36c')}
+
+/* --- níveis --- */
+function sobe(go){G.nv++;G.prox=go;Som.e('nivel');G.hp=hpM();G.br=brM();ir('nivel')}
+const descE=(e)=>{const r=[];if(e.d)r.push(`${e.d[0]}d${e.d[1]}+Espírito de dano`);if(e.st)r.push('atordoa');if(e.bu)r.push(`${e.bu} de dano por 3 turnos`);if(e.we)r.push(`inimigo causa −${e.we}`);if(e.vu)r.push(`inimigo sofre +${e.vu}`);if(e.he)r.push(`cura ${e.he}`);if(e.sh)r.push(`escudo ${e.sh}`);if(e.ad)r.push(`vantagem em ${e.ad} ataque${e.ad>1?'s':''}`);if(e.ls)r.push('cura metade do dano');if(e.ev)r.push('esquiva o próximo golpe');if(e.br)r.push(`+${e.br} Fôlego`);const s=r.join(', ');return s[0].toUpperCase()+s.slice(1)};
+const poderes=()=>{if(!G.deus)return[];const p=DEUS[G.deus].p,r=[p[0]];if(G.via!==null){r.push(p[1+G.via].p[0]);if(G.nv>=5)r.push(p[1+G.via].p[1])}if(G.nv>=6)r.push(p[3]);return r};
+S.nivel={h:'Você subiu de nível',t:()=>`Nível ${G.nv}. Vida e Fôlego recuperados. Alguma coisa em você aprendeu com o susto.\n\nEscolha um atributo para aumentar.`+(G.nv===5?`\n\nSeu caminho evoluiu: <b>${DEUS[G.deus].p[1+G.via].p[1][0]}</b>. ${descE(DEUS[G.deus].p[1+G.via].p[1][2])}.`:'')+(G.nv===6?`\n\nPoder supremo: <b>${DEUS[G.deus].p[3][0]}</b>. ${descE(DEUS[G.deus].p[3][2])}. Uma vez por batalha.`:''),
+ o:()=>Object.keys(AT).map(a=>({t:`${AT[a]}: ${G.at[a]} → ${G.at[a]+1}`,s:{for:'Golpes e Vida máxima',agi:'Esquiva, arcos e furtividade',ast:'Planos, enigmas e percepção',pre:'Convencer, liderar e enganar',esp:'Poderes e Fôlego máximo'}[a],off:G.at[a]>=7,fx:()=>{G.at[a]++},go:()=>G.nv>=3&&G.via===null?'via':G.prox}))};
+S.via={h:'Dois caminhos',t:()=>`O dom de ${DEUS[G.deus].n} se divide diante de você. Só dá para seguir um.`,x:()=>[1,2].map(i=>{const v=DEUS[G.deus].p[i];return`<div class="car"><h3>${v.n}</h3><p>${v.d}</p>${v.p.map((p,k)=>`<p class="s"><b>${p[0]}</b>${k?' (nível 5)':''}: ${descE(p[2])}.</p>`).join('')}</div>`}).join(''),
+ o:()=>[1,2].map(i=>({t:'Seguir '+DEUS[G.deus].p[i].n,k:'bz',fx:()=>{G.via=i-1;Som.e('poder')},go:G.prox}))};
+
+/* --- combate --- */
+function luta(id,win){const m=MON[id];G.vis=S[G.cena]?.v||'fogo';G.cb={id,hp:Math.round(m.hp*(id==='feme'?1+Math.min(6,G.ru)*.04-(G.fl.enfraq||0)*.05:1)),r:1,win,bu:0,bt:0,we:0,wt:0,vu:0,vt:0,st:0,sh:DEUS[G.deus]?.pas[2]==='escudo'?8:0,ad:ARMA[G.arma.id].ini||0,ev:DEUS[G.deus]?.pas[2]==='esquiva'?1:0,an:0,ced:0,sup:0,cd:{},log:[m.tx],it:0};G.cb.mx=G.cb.hp;if(G.fl.meia){G.cb.hp=Math.round(G.cb.hp*.78);G.cb.log.push('<b>Sua jogada funcionou:</b> o inimigo já começa enfraquecido.');G.fl.meia=0}G.st.l++;intenta();G.cena='@luta';salvar();mostra()}
+function intenta(){const c=G.cb,L=MON[c.id].in;let k;do k=Math.floor(Math.random()*L.length);while(L.length>2&&k===c.it&&L[k][0]!=='h');c.it=k}
+const dd=(n,f)=>{let t=0;while(n--)t+=rnd(f);return t};
+function telaLuta(aba){const c=G.cb,m=MON[c.id],it=m.in[c.it];$('cap').textContent=G.cap;Som.toca(m.m);
+ const tip={h:'Vai atacar',H:'Vai dar um golpe pesado',b:'Vai drenar seu Fôlego',c:'Vai se recuperar'}[it[0]];
+ const cond=[c.st&&'atordoado',c.bt&&`sofre ${c.bu} por turno`,c.wt&&`dano −${c.we}`,c.vt&&`vulnerável +${c.vu}`,c.an&&'fraqueza revelada'].filter(Boolean),eu=[c.sh&&`escudo ${c.sh}`,c.ad&&`vantagem ×${c.ad}`,c.ev&&'esquiva pronta'].filter(Boolean);
+ $('palco').innerHTML=`<div class="ini"><h2>${m.n}</h2><div class="bar" style="--c:#ff8559;height:12px"><i style="width:${c.hp/c.mx*100}%"></i></div><p class="s" style="margin:8px 0 0!important">${c.hp}/${c.mx} de Vida. ${c.st?'Atordoado, perde a vez.':`<b>${tip}</b>: ${it[1]}.`}${cond.length?'<br>'+cond.join(', '):''}</p></div><div class="log">${c.log.slice(-6).map(l=>`<p>${tx(l)}</p>`).join('')}</div>${eu.length?`<p class="s">Você: ${eu.join(', ')}</p>`:''}<div class="ac"></div>`;
+ const A=$('palco').querySelector('.ac'),add=(t,s,f,off,k)=>{const b=document.createElement('button');b.innerHTML=t+(s?`<small>${s}</small>`:'');b.disabled=!!off;if(k)b.style.cssText=k;b.onclick=()=>{Som.liga();f()};A.append(b)};
+ const volta=()=>add('Voltar','',()=>telaLuta());
+ if(aba==='p'){poderes().forEach((p,i)=>{const su=G.nv>=6&&i===poderes().length-1;add(`${p[0]} (${p[1]})`,descE(p[2]),()=>vez(()=>poder(p,su)),G.br<p[1]||(su&&c.sup))});volta()}
+ else if(aba==='i'){Object.keys(G.inv).filter(i=>ITEM[i].u===1||ITEM[i].u===3).forEach(i=>add(`${ITEM[i].n} ×${G.inv[i]}`,ITEM[i].t,()=>vez(()=>usaL(i))));volta()}
+ else{const w=ARMA[G.arma.id];add('Atacar',`${w.n}${G.arma.up?' +'+G.arma.up:''}`,()=>vez(ataque));add('Poderes',poderes().length?'Gasta Fôlego':'Ainda não despertaram',()=>telaLuta('p'),!poderes().length);
+ add('Defender','Metade do dano, +3 Fôlego',()=>vez(()=>{c.df=1;G.br=Math.min(brM(),G.br+3);c.log.push('Você ergue a guarda e recupera o ar.')}));add('Itens','Usa o turno',()=>telaLuta('i'),!Object.keys(G.inv).some(i=>ITEM[i].u===1||ITEM[i].u===3));
+ if(!c.an)add('Lembrar o mito',`Astúcia, ${Math.max(5,Math.min(95,(21+mod('ast')-12)*5))}%`,()=>vez(()=>{const d=rnd(20)+mod('ast');if(d>=12){c.an=1;c.log.push(m.my+' <b>Defesa −2, dano sofrido +2.</b>');Som.e('ok')}else{c.log.push('Você tenta lembrar da aula. Você estava dormindo na aula.');Som.e('no')}}));
+ if(!c.ced&&G.def)add('Ceder ao defeito',`${DEF[G.def].n}: acerto crítico, Ruína +1`,()=>vez(()=>{c.ced=1;G.ru++;ataque(1);c.log.push(`Por um segundo, só existe ${DEF[G.def].t}. Funciona. É isso que assusta.`)}),0,'background:#5a2519;border-color:#a34c33');
+ ok().forEach(p=>{const g=gt(p),q=c.cd[p.id]||0;add(pr(p)+': '+g.sk[0],q?`Volta em ${q} turno${q>1?'s':''}`:descC(g)+'. Não gasta o turno',()=>{ajuda(p)},q>0,'background:#1d4a43;border-color:#3b8877')})}
+ barra()}
+const vC=g=>({d:g.sk[2]+G.nv*2,he:g.sk[2]+G.nv*2,sh:g.sk[2]+G.nv*2}[g.sk[1]]||g.sk[2]);
+const descC=g=>({d:`Causa ${vC(g)}`,he:`Cura ${vC(g)}`,sh:`Escudo ${vC(g)}`,we:`Inimigo causa −${vC(g)}`,vu:`Inimigo sofre +${vC(g)}`,st:'Tenta atordoar',ad:`Vantagem ×${vC(g)}`,br:`+${vC(g)} Fôlego`}[g.sk[1]]);
+function fere2(n){const c=G.cb;n+=(c.vt?c.vu:0)+(c.an?2:0);c.hp=Math.max(0,c.hp-n);return n}
+function atord(){const c=G.cb,m=MON[c.id];if(c.im>0){c.log.push('O inimigo já se preparou contra isso e resiste.');return}if(rnd(20)+mod('esp',1)+2>=m.w-2){c.st=1;c.im=m.boss?3:1;c.log.push('O inimigo fica atordoado.')}else c.log.push('Ele resiste ao atordoamento.')}
+function ajuda(p){const c=G.cb,g=gt(p),k=g.sk[1],v=vC(g)+(af(p.id)>=4&&'d he sh'.includes(k)?4:0),n=pr(p);Som.e(k==='d'?'golpe':'poder');c.cd[p.id]=4;let s=`<b>${n}</b> usa ${g.sk[0]}: `;
+ if(k==='d')s+=`${fere2(v)} de dano.`;if(k==='he'){G.hp=Math.min(hpM(),G.hp+v);s+=`você recupera ${v}.`}if(k==='sh'){c.sh+=v;s+=`escudo de ${v}.`}if(k==='we'){c.we=v;c.wt=3;s+='o inimigo enfraquece.'}if(k==='vu'){c.vu=v;c.vt=3;s+='uma brecha se abre.'}if(k==='ad'){c.ad+=v;s+='você tem vantagem.'}if(k==='br'){G.br=Math.min(brM(),G.br+v);s+=`você recupera ${v} de Fôlego.`}if(k==='st')s+='';
+ c.log.push(s);if(k==='st')atord();if(c.hp<=0)return vence();salvar();telaLuta()}
+function ataque(cr){const c=G.cb,m=MON[c.id],w=ARMA[G.arma.id];let d=rnd(20),v='';if(c.ad){const e=rnd(20);d=Math.max(d,e);c.ad--;v=' (com vantagem)'}const lim=w.cr||(DEUS[G.deus]?.pas[2]==='crit'?19:20),C=cr===1||d>=lim,b=mod(w.a,1)+G.arma.up+2+(w.ac||0);
+ if(C||(d!==1&&d+b>=m.def-(c.an?2:0))){let n=dd(C?2:1,w.d)+Math.max(0,mod(w.a,1))+G.arma.up+(DEUS[G.deus]?.pas[2]==='dano'?2:0);n=fere2(n);c.log.push(`${C?'<b>Crítico!</b> ':''}Você acerta${v}: ${n} de dano.`);Som.e(C?'crit':'golpe');treme()}else{c.log.push(`Você erra${v}. ${pega(['O ar foi gravemente ferido.','Foi um aviso. Claro.','Ele nem percebeu. Melhor assim.','Ninguém viu. Todos viram.'])}`);Som.e('erro')}
+ G.br=Math.min(brM(),G.br+(w.br?2:1))}
+function poder(p,su){const c=G.cb,e=p[2];G.br-=p[1];if(su)c.sup=1;Som.e('poder');let s=`<b>${p[0]}.</b> ${p[3]}`;
+ if(e.d){const n=fere2(dd(e.d[0],e.d[1])+Math.max(0,mod('esp',1)));s+=` ${n} de dano.`;if(e.ls)e.d&&(G.hp=Math.min(hpM(),G.hp+Math.ceil(n/2)));treme()}
+ if(e.he)G.hp=Math.min(hpM(),G.hp+e.he);if(e.sh)c.sh+=e.sh;if(e.bu){c.bu=Math.max(c.bu,e.bu);c.bt=3}if(e.we){c.we=e.we;c.wt=3}if(e.vu){c.vu=e.vu;c.vt=3}if(e.ad)c.ad+=e.ad;if(e.ev)c.ev=1;if(e.br)G.br=Math.min(brM(),G.br+e.br);
+ c.log.push(s);if(e.st&&c.hp>0)atord()}
+function usaL(i){const c=G.cb;tira(i);if(i==='fogo'){const n=fere2(dd(4,6));c.log.push(`O frasco explode em verde: ${n} de dano.`);Som.e('golpe');treme()}else if(i==='fumaca'){c.ev=1;c.log.push('Fumaça para todo lado.')}else{efeito(i);c.log.push(`Você usa ${ITEM[i].n}.`)}}
+function efeito(i){Som.e('cura');if(i==='ambrosia')G.hp=Math.min(hpM(),G.hp+18);if(i==='nectar')G.br=Math.min(brM(),G.br+6);if(i==='cafe')G.can=Math.max(0,G.can-2);if(i==='kit')G.fer.shift()}
+function treme(){const e=$('palco').querySelector('.ini');if(e){e.classList.remove('trem');void e.offsetWidth;e.classList.add('trem')}}
+function vez(f){const c=G.cb,m=MON[c.id];c.log=[];c.df=0;f();if(c.hp<=0)return vence();
+ if(c.bt){c.hp=Math.max(0,c.hp-c.bu);c.bt--;c.log.push(`A aflição causa ${c.bu}.`);if(c.hp<=0)return vence()}
+ if(c.im>0&&!c.st)c.im--;
+ if(c.st){c.st=0;c.log.push(`${m.n} perde a vez.`)}else inimigo();
+ if(c.wt)c.wt--;if(c.vt)c.vt--;for(const k in c.cd)if(c.cd[k])c.cd[k]--;
+ if(DEUS[G.deus]?.pas[2]==='folego'&&c.r%2===0)G.br=Math.min(brM(),G.br+1);
+ c.r++;if(G.hp<=0){if(!cai())return}intenta();salvar();telaLuta()}
+function inimigo(){const c=G.cb,m=MON[c.id],k=m.in[c.it][0];if(k==='c'){const n=Math.round(c.mx*.08);c.hp=Math.min(c.mx,c.hp+n);c.log.push(`${m.n} recupera ${n}.`);return}
+ if(k==='b'){const n=Math.min(G.br,3);G.br-=n;c.log.push(`${m.n} drena ${n} de Fôlego.`)}
+ if(c.ev){c.ev=0;c.log.push('O golpe passa onde você não está mais.');Som.e('erro');return}
+ const d=rnd(20);if(d===1||(d!==20&&d+m.at<defe()+2)){c.log.push(`${m.n} erra você.`);Som.e('erro');return}
+ let n=dd(m.d[0],m.d[1])+m.d[2];if(k==='H')n=Math.round(n*1.6);if(k==='b')n=Math.ceil(n/2);if(c.wt)n-=c.we;if(c.df)n=Math.ceil(n/2);n=Math.max(1,n);let a='';if(c.sh){const x=Math.min(c.sh,n);c.sh-=x;n-=x;a=` (o escudo segura ${x})`}G.hp-=n;c.log.push(`${m.n} acerta você: ${n} de dano${a}.`);Som.e('dor')}
+function cai(){const c=G.cb;if(G.fer.length<3){G.msg=[];fere();const vis=ok();if(vis.length)acid(pega(vis));G.hp=Math.ceil(hpM()*.55);c.sh=6;c.log.push('<b>Você cai.</b> '+G.msg.map(m=>esc(m[0])).join('. ')+'. Você se levanta porque ainda não acabou.');G.msg=[];return 1}
+ if(!G.fio){G.msg=[];G.hp=1;ir('fio');return 0}G.msg=[];G.cb=null;ir('morte');return 0}
+function vence(){const c=G.cb,w=c.win;G.cb=null;G.msg=[];Som.e('ok');if(DEUS[G.deus]?.pas[2]==='cura')cura(8);G.br=Math.min(brM(),G.br+3);if(G.hp<hpM()*.35)cansa(1);ir(w)}
+
+/* --- painéis --- */
+const X='<div class="ops"><button data-x>Fechar</button></div>',ligX=d=>d.querySelectorAll('[data-x]').forEach(b=>b.onclick=fecha);
+$('bFicha').onclick=()=>{if(!G||!G.def)return;const g=DEUS[G.deus];const d=dlg(`<h3>${esc(G.nome)}</h3><p>${g?`${G.g==='f'?'Filha':'Filho'} de ${g.n}, chalé ${g.ch}. `:'Sem pai divino conhecido. '}Nível ${G.nv}.</p><div class="at">${Object.keys(AT).map(a=>`<div><b>${mod(a,1)}</b>${AT[a]}</div>`).join('')}</div><p class="s" style="margin-top:10px">Defesa ${defe()}. ${G.ouro} dracmas. Ruína ${G.ru}.</p>
+ <h4>${DEF[G.def].n}, ${DEF[G.def].t}</h4><p>${DEF[G.def].d}</p>${G.fer.length||G.can>2?`<h4>Corpo</h4><p>${G.fer.map(f=>`${f[0]} (${AT[f[1]]} −1)`).concat(G.can>2?[`Cansaço ${G.can} (${pCan()} em tudo)`]:[]).join('<br>')}</p>`:''}
+ ${g?`<h4>${g.pas[0]}</h4><p>+2 em testes de ${AT[g.pas[1]]}. ${{crit:'Crítico com 19 ou 20',dano:'+2 de dano com armas',cura:'Recupera 8 de Vida após vencer',escudo:'Começa a luta com escudo 8',esquiva:'O primeiro golpe inimigo erra',ouro:'+30% de dracmas',folego:'Recupera Fôlego durante a luta',sorte:'Repete um teste falho entre descansos'}[g.pas[2]]}.</p><h4>Poderes</h4>${poderes().map(p=>`<p><b>${p[0]}</b> (${p[1]} de Fôlego)<br><span class="s">${descE(p[2])}</span></p>`).join('')}`:''}
+ ${G.grupo.length?`<h4>Grupo</h4>${G.grupo.map(p=>`<div class="lin"><div><b>${gt(p).n}</b><br><span class="s">${DEUS[gt(p).d].n}. ${['Bem','Machucad'+(gt(p).g==='f'?'a':'o'),'Voltou ao acampamento'][p.e]}. Laço ${af(p.id)}</span></div></div>`).join('')}`:''}
+ ${G.pro.length?`<h4>Profecia</h4><p class="pro">${G.pro.join('<br>')}</p>`:''}`+X);ligX(d)};
+$('bBolsa').onclick=bolsa;
+function bolsa(){if(!G||!G.def)return;const w=ARMA[G.arma.id],lut=G.cena==='@luta';const d=dlg(`<h3>Bolsa</h3><p>${G.ouro} dracmas</p><div class="lin"><div><b>${w.n}${G.arma.up?' +'+G.arma.up:''}</b><br><span class="s">d${w.d}+${AT[w.a]}. ${w.t}</span></div></div>${G.rel?`<div class="lin"><div><b>Relíquia de ${esc(G.rel.n)}</b><br><span class="s">+1 em ${AT[G.rel.a]}</span></div></div>`:''}${Object.keys(G.inv).map(i=>{const t=ITEM[i],q=t.u===1||t.u===2,eq=t.eq&&G[t.eq]===i;return`<div class="lin"><div><b>${t.n}${G.inv[i]>1?' ×'+G.inv[i]:''}</b><br><span class="s">${t.t}${eq?' Em uso.':''}</span></div>${!lut&&q?`<button data-u="${i}" ${i==='kit'&&!G.fer.length?'disabled':''}>Usar</button>`:t.eq&&!eq&&!lut?`<button data-e="${i}">Vestir</button>`:''}</div>`}).join('')}${lut?'<p class="s">Em combate, use os itens pelo botão Itens.</p>':''}`+X);ligX(d);
+ d.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{tira(b.dataset.u);efeito(b.dataset.u);salvar();barra();bolsa()});d.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{G[ITEM[b.dataset.e].eq]=b.dataset.e;Som.e('item');salvar();barra();bolsa()})}
+$('bMenu').onclick=menu;
+function menu(){const d=dlg(`<h3>Menu</h3><div class="ops"><button id="mM">Música: ${Som.cf.m?'ligada':'desligada'}</button><button id="mF">Efeitos: ${Som.cf.f?'ligados':'desligados'}</button></div><div class="lin"><div>Tamanho do texto</div><button id="tm" aria-label="Diminuir texto">A−</button><button id="tM" aria-label="Aumentar texto">A+</button></div><h4>Levar o jogo para outro aparelho</h4><p class="s">O jogo salva sozinho neste navegador. O código abaixo leva a partida para outro.</p><textarea class="campo" id="cod" rows="3" aria-label="Código da partida">${G?btoa(unescape(encodeURIComponent(JSON.stringify(G)))):''}</textarea><p class="s" id="cs" role="status"></p><div class="ops">${G?'<button id="cp">Copiar código</button>':'<button id="cl">Carregar código colado</button>'}<button id="ini">Voltar ao início</button><button data-x>Fechar</button></div>`);ligX(d);
+ $('mM').onclick=()=>{Som.cf.m^=1;Som.liga();Som.aj();META.som={...Som.cf};salvaMeta();menu()};$('mF').onclick=()=>{Som.cf.f^=1;Som.liga();Som.aj();META.som={...Som.cf};salvaMeta();menu()};
+ const f=n=>{META.fs=Math.max(15,Math.min(25,META.fs+n));document.documentElement.style.setProperty('--fs',META.fs+'px');salvaMeta()};$('tm').onclick=()=>f(-1);$('tM').onclick=()=>f(1);$('ini').onclick=()=>{salvar();titulo()};
+ if($('cp'))$('cp').onclick=()=>{$('cod').select();navigator.clipboard?.writeText($('cod').value).then(()=>$('cs').textContent='Copiado.',()=>$('cs').textContent='Selecione o texto e copie.')};
+ if($('cl'))$('cl').onclick=()=>{try{const g=JSON.parse(decodeURIComponent(escape(atob($('cod').value.trim()))));if(g.v!==1||!(S[g.cena]||g.cena==='@luta')||(g.deus&&!DEUS[g.deus])||!g.grupo.every(p=>GENTE[p.id])||!Object.keys(g.inv).every(i=>ITEM[i])||!ARMA[g.arma.id])throw 0;for(const k of['hp','br','can','ru','ouro','nv','mx'])if(typeof g[k]!=='number')throw 0;let s=SLOTS.findIndex(x=>!x);if(s<0){$('cs').textContent='Libere uma vaga apagando uma partida.';return}g.slot=s;g.msg=[];g.pro=[];if(g.fl.pro)g.pro=profecia(g.fl.pro);G=g;salvar();mostra()}catch(e){$('cs').textContent='Esse código não funcionou. Confira se copiou inteiro.'}}}
+
+/* --- início --- */
+function titulo(){fecha();G=null;document.body.classList.remove('lut');document.body.classList.add('tit');$('cap').textContent='';Som.toca('calma');Arte('titulo');const nf=Object.keys(META.finais).length;
+ $('palco').innerHTML=`<h1>A Voz Não Convidada</h1><p>Percy Jackson sumiu. Os deuses se calaram. E, mesmo assim, alguém continua reclamando semideuses.</p><div class="ops"></div><p class="s" style="margin-top:22px">Obra de fã, gratuita e não oficial. Trama, heróis novos, desafios, arte e música originais. O universo e os campistas dos livros são de Rick Riordan. Fica melhor com som.</p>`;
+ const E=$('palco').querySelector('.ops'),b=(t,s,f,k)=>{const x=document.createElement('button');x.innerHTML=t+(s?`<small>${s}</small>`:'');x.className=k||'';x.onclick=()=>{Som.liga();Som.e('toque');f()};E.append(x)};
+ SLOTS.forEach((s,i)=>s&&b('Continuar '+(esc(s.nome)||'nova partida'),`${s.deus?DEUS[s.deus].n+', nível '+s.nv+'. ':''}${esc(s.cap)}`,()=>{G=s;G.slot=i;mostra()},'bz'));
+ const l=SLOTS.findIndex(s=>!s);if(l>=0)b('Nova partida',SLOTS.some(Boolean)?'':'Três noites, dois companheiros e uma profecia mal-educada',()=>{G=novo(l);ir('criar')},SLOTS.some(Boolean)?'':'bz');
+ if(SLOTS.some(Boolean))b('Apagar uma partida','',()=>{const d=dlg('<h3>Apagar qual partida?</h3><p>Isso não pode ser desfeito.</p><div class="ops">'+SLOTS.map((s,i)=>s?`<button class="fg" data-d="${i}">Apagar ${esc(s.nome)||'nova partida'}</button>`:'').join('')+'<button data-x>Cancelar</button></div>');ligX(d);d.querySelectorAll('[data-d]').forEach(x=>x.onclick=()=>{SLOTS[+x.dataset.d]=null;Mem.gravar('avnc_saves',SLOTS);titulo()})});
+ if(nf||META.caidos.length)b('Memorial',`${nf} de 5 finais, ${META.caidos.length} herói${META.caidos.length===1?'':'s'} caído${META.caidos.length===1?'':'s'}`,()=>{const F={derrota:'O silêncio depois',nome:'Ninguém',convite:'A porta aberta',voz:'A nova Voz',morte:'Fio cortado'};ligX(dlg(`<h3>Memorial</h3><h4>Finais</h4>${Object.keys(F).map(k=>`<p>${META.finais[k]?F[k]:'<span class="s">Ainda não descoberto</span>'}</p>`).join('')}<h4>Os que caíram</h4>${META.caidos.map(c=>`<p><b>${esc(c.n)}</b>, ${esc(c.d)}. ${esc(c.c)}</p>`).join('')||'<p class="s">Ninguém. Que continue assim.</p>'}`+X))});
+ menuJ()}
+const menuJ=()=>window.scrollTo(0,0);
+/* ===== HISTÓRIA =====
+   Cada cena: cap=capítulo, h=título, m=música, v=arte, in=efeito ao entrar, t=texto, o=opções */
+const VERSOS=[['Dois nomes te seguem ao fim da estrada,','Com dois ao teu lado, na neve pesada,'],['a voz que te escolhe não foi convidada.'],['O rei sem fartura dirá o que come,','Quem nunca se farta dirá o que come,'],['e a última porta se abre com teu nome.'],['O falso trovão vai calar-se primeiro,','Um trono emprestado cairá por inteiro,'],['e quem nunca dorme será companheiro.','e o guarda cansado será companheiro.']];
+const profecia=k=>VERSOS.map((v,i)=>v[(k&&k[i]||0)%v.length]);
+
+/* --- criação --- */
+S.criar={cap:'Prólogo',h:'Antes de tudo',v:'neve',t:()=>'Você tem 16 anos, uma mochila e um bilhete de ônibus só de ida para Long Island. Já é mais do que a maioria dos heróis tinha.',
+ x:()=>`<label for="nm">Seu nome</label><input class="campo" id="nm" maxlength="18" autocomplete="off" value="${esc(G.nome)}">`,
+ o:()=>['m','f'].map(g=>({t:g==='m'?'Jogar como herói (ele)':'Jogar como heroína (ela)',k:'bz',fx:()=>{G.g=g;G.nome=($('nm').value.trim()||(g==='m'?'Leandro':'Helena')).slice(0,18)},go:'atrib'}))};
+S.atrib={h:'Do que você é feit[o|a]?',v:'neve',t:()=>'Distribua 5 pontos. Nenhum atributo passa de 4 no começo.',
+ x:()=>`<div id="pts"></div>`,pos:()=>{const D={for:'golpes e Vida',agi:'esquiva e arcos',ast:'planos e enigmas',pre:'convencer e liderar',esp:'poderes e Fôlego'},b=document.querySelector('.ops button');const d=()=>{const u=Object.values(G.at).reduce((a,x)=>a+x,0)-5;$('pts').innerHTML=Object.keys(AT).map(a=>`<div class="lin"><div><b>${AT[a]}</b><br><span class="s">${D[a]}</span></div><button data-a="${a}" data-n="-1" aria-label="Diminuir ${AT[a]}" ${G.at[a]<2?'disabled':''}>−</button><b style="width:1.2em;text-align:center">${G.at[a]}</b><button data-a="${a}" data-n="1" aria-label="Aumentar ${AT[a]}" ${G.at[a]>3||u>4?'disabled':''}>+</button></div>`).join('')+`<p class="s">Restam ${5-u} pontos.</p>`;b.disabled=u<5;$('pts').querySelectorAll('button').forEach(x=>x.onclick=()=>{G.at[x.dataset.a]+=+x.dataset.n;Som.e('toque');d()})};d()},
+ o:()=>[{t:'Pronto',k:'bz',go:'defeito'}]};
+S.defeito={h:'Seu Defeito Mortal',v:'neve',t:()=>'Todo semideus tem um. É a parte de você que os monstros adoram.\n\nCeder a ele dá força na hora e aumenta sua <b>Ruína</b>. A Ruína cobra depois.',o:()=>Object.keys(DEF).map(k=>({t:`${DEF[k].n}, ${DEF[k].t}`,s:DEF[k].d,fx:()=>{G.def=k;G.hp=hpM();G.br=brM()},go:'p1'}))};
+
+/* --- PRÓLOGO --- */
+S.p1={cap:'1. Eu pego o ônibus errado para o lugar certo',h:'Eu pego o ônibus errado para o lugar certo',m:'tensao',v:'neve',t:()=>`O ônibus para no meio do nada, no meio da neve, no meio da noite. O motorista diz "ponto final" com a voz de quem não quer testemunhas.
+
+Descem três pessoas. Você. Um menino de uns onze anos chamado <b>Owen</b>, que passou a viagem inteira lendo a mesma página de um gibi de cabeça para baixo. E <b>Bartô</b>, que se apresentou como "orientador vocacional" e acaba de tirar os sapatos.
+
+Ele tem cascos.
+
+"Certo", diz Bartô, mastigando a passagem. "Eu ia explicar com calma, com um folheto. Mas estamos sendo seguidos desde a Pensilvânia. Vocês correm bem?"
+
+Da estrada escura, alguém chama: <b>"{n}?"</b>
+
+É a voz da pessoa que criou você.`,
+ o:()=>[{t:'Responder. Deve haver uma explicação',go:'p2a'},{t:'Reparar no que está errado na voz',a:'ast',d:11,ok:'p2b',no:'p2a'},{t:'Pegar Owen pelo braço e correr',a:'agi',d:11,ok:'p2c',no:'p2a'}]};
+S.p2a={m:'tensao',v:'neve',in:()=>machuca(5),t:()=>`"Estou aqui!", você grita, porque às vezes o cérebro chega atrasado.
+
+A coisa sorri. Dá para ver o sorriso antes de ver o resto. É metade lobo, metade hiena, e ela repete, com a voz de alguém que você ama: "Estou aqui."
+
+A primeira mordida pega sua manga e um pouco do que há dentro dela.
+
+"Crocota!", berra Bartô. "Não conversem com a crocota! Está no folheto!"`,o:()=>[{t:'Pegar uma arma. Qualquer uma',go:'p3'}]};
+S.p2b={m:'tensao',v:'neve',in:()=>{G.fl.cr1=1},t:()=>`A voz está perfeita. É esse o problema. Ela fala como numa gravação: o mesmo tom, a mesma pausa, o mesmo cansaço de uma terça-feira qualquer.
+
+"Ninguém me chama assim quando está com medo", você diz.
+
+A coisa para de fingir. Metade lobo, metade hiena, ela inclina a cabeça, contrariada, como um ator interrompido.
+
+"Uau", diz Bartô. "Crocota. Levei quatro anos para aprender isso, e reprovei em três."`,o:()=>[{t:'Pegar uma arma',go:'p3'}]};
+S.p2c={m:'tensao',v:'neve',in:()=>{G.fl.owen=1},t:()=>`Você agarra Owen e corre. Vinte metros. Trinta. A neve chega aos joelhos dele, então você o carrega, e ele nem pergunta por quê. Só segura firme.
+
+"Ela falou com a voz da minha irmã", ele sussurra. "Eu não tenho irmã."
+
+Você ainda está pensando nisso quando a criatura aterrissa à sua frente. Metade lobo, metade hiena, e muito satisfeita.`,o:()=>[{t:'Colocar Owen atrás de você e pegar uma arma',go:'p3'}]};
+S.p3={h:'A sacola de ginástica',m:'tensao',v:'neve',t:()=>`Bartô despeja uma sacola na neve. Não são halteres.
+
+"Bronze celestial!", ele anuncia. "Não machuca mortais, machuca monstros, e não tem garantia! Escolhe logo!"`,o:()=>['espada','lanca','arco','adagas','cajado'].map(a=>({t:ARMA[a].n,s:`Usa ${AT[ARMA[a].a]}. d${ARMA[a].d}. ${ARMA[a].t}`,fx:()=>{G.arma={id:a,up:0}},cb:'crocota',go:'p4'}))};
+S.p4={v:'fogo',in:()=>ouro(6),t:()=>`A crocota se desfaz em pó amarelo. Antes de sumir, ela ainda diz seu nome, com uma voz que você não conhece. Uma voz de mulher, calma, como quem anota um recado.
+
+"Isso foi estranho", diz Bartô. "Quer dizer, tudo é estranho. Mas elas costumam repetir vozes de quem a gente ama. De quem era essa?"
+
+Você não sabe.
+
+No alto da colina, depois de um pinheiro enorme, há um vale com luzes acesas. Do lado de lá não venta. Owen pega sua mão para subir e não solta mais.`,o:()=>[{t:'Subir a colina',go:'f1'}]};
+
+/* --- A SELEÇÃO --- */
+S.f1={h:'Todo mundo canta, ninguém está bem',v:'fogo',t:()=>`O Acampamento Meio-Sangue recebe você com chocolate quente, um cobertor e uma quantidade alarmante de adolescentes armados.
+
+É dezembro, e quase todo o acampamento está ao redor de uma fogueira que muda de cor conforme o humor da plateia. Hoje ela está de um cinza envergonhado.
+
+Você pesca a história aos pedaços. O maior herói do lugar, um tal de <b>Percy Jackson</b>, sumiu da própria cama há dois dias. Metade dos pégasos saiu para procurá-lo. O Olimpo fechou as portas, e nenhum deus atende: nem oração, nem oferenda, nem reclamação formal.
+
+"E aí começou a parte esquisita", cochicha a garota ao seu lado. "Os deuses estão mudos. Só que, toda noite, eles continuam reclamando gente."`,o:()=>[{t:'"Reclamando de quê?"',go:'f2'}]};
+S.f2={v:'fogo',t:()=>`"Reclamando <i>vocês</i>. Reconhecendo filho", explica um centauro de barba bem cuidada. Ele se chama Quíron, tem três mil anos e os olhos de quem não dorme há três. "Um símbolo aparece, e sabemos quem é seu pai ou sua mãe."
+
+Ele examina você com gentileza.
+
+"Sente-se perto do fogo, {n}. Quem chega novo conta uma coisa verdadeira. É tradição. Também ajuda a passar o tempo até alguém explodir alguma coisa."
+
+A fogueira se inclina na sua direção, como quem escuta.`,o:()=>[{t:'Contar uma coisa verdadeira',k:'bz',fx:()=>{G.qz={}},go:'q0'}]};
+const QUIZ=[
+['O fogo pergunta sem voz: <i>quando tudo dá errado, o que você faz primeiro?</i>',[['Respiro e penso em três saídas',['atena','nemesis','hecate']],['Vou para cima do problema',['ares','nice','hefesto']],['Vejo quem está pior do que eu',['apolo','demeter','iris']],['Faço uma piada e procuro a janela',['hermes','dionisio','tique']],['Durmo. Amanhã melhora, ou não',['hipnos','hebe','afrodite']]]],
+['<i>O que você colocou na mochila antes de sair de casa?</i>',[['Ferramentas, fita, pilhas',['hefesto','hermes','atena']],['Um caderno com nomes e contas',['nemesis','hecate','nice']],['Fotos. Muitas fotos',['iris','afrodite','apolo']],['Comida para dividir',['demeter','hebe','dionisio']],['Um travesseiro. Um dado. Só',['hipnos','tique','ares']]]],
+['<i>O que mais irrita você nas pessoas?</i>',[['Quem trapaceia e sai ganhando',['nemesis','nice','atena']],['Quem machuca o que não sabe consertar',['hefesto','demeter','apolo']],['Quem não sabe se divertir',['dionisio','tique','hebe']],['Quem fala por cima dos outros',['iris','hipnos','hecate']],['Quem me diz o que fazer',['ares','hermes','afrodite']]]],
+['<i>Uma porta trancada. Sem placa. E então?</i>',[['Arrombo',['ares','hefesto','nice']],['Abro com um grampo',['hermes','tique','atena']],['Bato e me apresento',['afrodite','iris','hebe']],['Pergunto quem a trancou, e por quê',['hecate','nemesis','demeter']],['Sento e espero. Portas cansam',['hipnos','dionisio','apolo']]]],
+['O fogo baixa. <i>Última. O que você quer que digam de você?</i>',[['Que eu venci',['nice','ares','tique']],['Que fui just[o|a]',['nemesis','atena','hefesto']],['Que era bom estar comigo',['dionisio','afrodite','hebe']],['Que eu cuidei',['demeter','apolo','iris']],['Nada. Prefiro que não saibam o que fiz',['hecate','hermes','hipnos']]]]];
+QUIZ.forEach((q,i)=>{S['q'+i]={h:i?'':'A seleção',v:'fogo',t:()=>q[0],o:()=>q[1].map(([t,g])=>({t,fx:()=>g.forEach((d,k)=>G.qz[d]=(G.qz[d]||0)+3-k*.4),go:i<4?'q'+(i+1):'sel'}))}});
+S.sel={h:'O fogo decide. Você também',m:'tensao',v:'fogo',in:()=>{G.top=Object.keys(DEUS).sort((a,b)=>(G.qz[b]||0)-(G.qz[a]||0)||a.localeCompare(b)).slice(0,3)},t:()=>{return`O fogo sobe seis metros. Todo mundo se cala. Quíron se ajoelha, o que, para um centauro, dá trabalho.
+
+Você sente alguém à sua procura. Não com os olhos. Como quem corre o dedo por uma lista.
+
+Há um nome mais próximo do que os outros: <b>${DEUS[G.top[0]].n}</b>. Mas outros esperam, e você entende, sem saber como, que pode puxar o fio que quiser.`},
+ o:()=>[...G.top.map((d,i)=>({t:DEUS[d].n,s:`${DEUS[d].t}. ${DEUS[d].pas[0]}: +2 em ${AT[DEUS[d].pas[1]]}`,k:i?'':'bz',fx:()=>{G.deus=d},go:'reclama'})),{t:'Puxar outro fio',s:'Ver todos os 15 pais e mães divinos',go:'sel2'}]};
+S.sel2={h:'Os quinze fios',m:'tensao',v:'fogo',t:()=>'Zeus, Poseidon e Hades não estão na lista. Ártemis, Hera e Héstia também não, cada uma por seus motivos. Todas as outras brasas estão acesas.',o:()=>[...Object.keys(DEUS).map(d=>({t:DEUS[d].n,s:`${DEUS[d].t}. Caminhos: ${DEUS[d].p[1].n} ou ${DEUS[d].p[2].n}`,fx:()=>{G.deus=d},go:'reclama'})),{t:'Voltar',go:'sel'}]};
+S.reclama={v:'fogo',m:'calma',in:()=>{G.at[DEUS[G.deus].a]++;G.hp=hpM();G.br=brM();setTimeout(()=>Som.e('reclama'),150);nota(`${AT[DEUS[G.deus].a]} +1`);nota('Poder: '+DEUS[G.deus].p[0][0])},
+ x:()=>'',t:()=>{const d=DEUS[G.deus];return`<svg class="sim" viewBox="0 0 24 24" aria-hidden="true"><path d="${d.ic}"/></svg>
+
+${d.cor}
+
+"Está determinado", diz Quíron, e a voz dele ecoa pelo vale. "${d.n}, ${d.t}. Salve, {n}, [filho|filha] de ${d.n}."
+
+Todos se ajoelham. É a noite mais importante da sua vida, e você devia estar feliz.
+
+Só que você ouviu a voz que disse seu nome. Era a mesma da crocota.`},o:()=>[{t:'Não dizer nada. Por enquanto',go:'f3'},{t:'Contar a Quíron, baixinho',fx:()=>{G.fl.quiron=1;dar('moeda')},go:'f3'}]};
+S.f3={v:'fogo',t:()=>`${G.fl.quiron?'Quíron ouve você até o fim. Depois lhe entrega uma moeda com dois rostos. "Quando algo der errado, tente de novo. É o melhor conselho que dei em três mil anos."\n\n':''}Do outro lado do fogo, um caduceu brilha sobre a cabeça de Owen. O chalé de Hermes o ergue nos ombros. Ele procura você na multidão e acena com as duas mãos.
+
+Ninguém percebe, mas o caduceu dele pisca. Como lâmpada com mau contato.${META.reliquias.length?'\n\nAntes de dormir, Quíron leva você a uma mesa de pedra. Sobre ela estão os objetos de quem não voltou.':''}`,o:()=>[META.reliquias.length?{t:'Ver as relíquias',go:'rel'}:{t:'Dormir',go:'sonho'}]};
+S.rel={h:'Herança',v:'fio',m:'fim',t:()=>`"Eles não deixaram ouro", diz Quíron. "Deixaram trabalho por fazer. Leve uma, se quiser. Só saiba que pesa."`,o:()=>[...META.reliquias.slice(-5).map(r=>({t:`${esc(r.o)} de ${esc(r.n)}`,s:`+1 em ${AT[r.a]}${r.r?`, Ruína +${r.r}`:''}. ${esc(r.c)}`,k:'bz',fx:()=>{G.rel=r;if(r.r)ruina(r.r);META.reliquias=META.reliquias.filter(x=>x!==r);salvaMeta()},go:'sonho'})),{t:'Deixar todas descansarem',go:'sonho'}]};
+S.sonho={h:'Semideuses não dormem, assistem',m:'tensao',v:'casa',t:()=>`Você sonha com uma casa de bronze sem portas. Só batentes, milhares deles, abertos para todos os lados. Tudo o que se diz no mundo entra por ali e vira eco.
+
+Lá dentro, uma mulher escreve nomes em penas. Ela trabalha depressa, como quem tem prazo.
+
+<i>"Eles não vão atender"</i>, ela diz, sem se virar. <i>"Alguém tem que atender."</i>
+
+E de muito fundo, embaixo do chão, vem outra voz. Uma voz que fala dormindo:
+
+<i>"Mais. Traga todos."</i>
+
+A mulher de bronze estremece. Depois pega outra pena. Nela, você lê: OWEN.`,o:()=>[{t:'Acordar',go:'m1'}]};
+
+/* --- MANHÃ --- */
+S.m1={cap:'2. Perdemos um garoto que ninguém perdeu',h:'Perdemos um garoto que ninguém perdeu',v:'manha',t:()=>`No café da manhã, você procura Owen na mesa de Hermes.
+
+"Quem?", pergunta um campista, com a boca cheia.
+
+"Owen. Onze anos. Chegou ontem comigo. Vocês o carregaram nos ombros."
+
+O campista ri, educado. Ninguém ri junto. Ao lado dele há um lugar vazio, com um prato servido, e ninguém sabe explicar para quem.
+
+Você o encontra na varanda do chalé 11. Ele está sentado, inteiro, com o gibi no colo. Quando abre a boca, não sai som nenhum. Ele escreve na neve com o dedo, devagar, e olha para você, apavorado, porque escreveu assim:
+
+<b>MEU NOME É</b>
+
+E mais nada.`,o:()=>[{t:'Escrever OWEN na neve para ele',fx:()=>{G.fl.escreveu=1},go:'m2'},{t:'Prometer que vai trazer o nome dele de volta',fx:()=>{G.fl.promessa=1},go:'m2'},{t:'Levá-lo a Quíron imediatamente',go:'m2'}]};
+S.m2={v:'manha',t:()=>`${G.fl.escreveu?'Owen lê, franze a testa e tenta copiar. O dedo desliza. As letras não ficam.\n\n':G.fl.promessa?'Owen estende o mindinho. É o juramento mais sério que existe, e você sabe disso.\n\n':''}Até o meio-dia são nove. Todos reclamados nos últimos dias. Todos sem voz e sem nome, e só você parece lembrar que eles tinham um.
+
+"Por que eu lembro?", você pergunta.
+
+"Talvez porque você ouviu quem os chamou", diz Quíron. "E quem lhe chamou foi a mesma voz."
+
+Ele não precisa completar. Se você também foi reclamad[o|a] por ela, é só uma questão de tempo.
+
+"Precisamos do Oráculo", diz Quíron. "Ela está na caverna. Ou no estúdio, conforme o dia."`,o:()=>[{t:'Ir à caverna do Oráculo',go:'m3'}]};
+S.m3={h:'Uma profecia com tinta no jeans',m:'tensao',v:'fio',in:()=>{G.fl.pro=VERSOS.map(v=>Math.floor(Math.random()*v.length));G.pro=profecia(G.fl.pro)},t:()=>`Rachel Dare, o Oráculo, tem cabelo vermelho, tinta nos jeans e zero paciência para solenidade.
+
+"Vou logo avisando que nunca é boa notícia", ela diz. "Uma vez pedi uma sobre o tempo, e ela rimou com 'morte'."
+
+Então os olhos dela ficam verdes, e a voz que sai não é a dela:
+
+<div class="pro">${G.pro.join('<br>')}</div>
+
+Rachel pisca. "E aí? Rimou com quê?"
+
+"Com <i>nome</i>", você diz.
+
+"Hm", ela responde. "Isso é novo. Não gosto."`,o:()=>[{t:'"A voz não convidada." Quem não foi convidada?',go:'m4'}]};
+S.m4={v:'manha',t:()=>`O conselho discute em volta de uma mesa de pingue-pongue. É ali que se decide o destino do mundo. Há salgadinhos.
+
+"Não convidada? É Éris", diz alguém, e todos concordam. "A deusa da discórdia. Não foi chamada para um casamento, jogou uma maçã de ouro na festa e deu na Guerra de Troia. É a cara dela."
+
+Faz sentido. Faz tanto sentido que Quíron fica quieto, alisando a barba.
+
+"As profecias raramente dizem o que parecem dizer", ele avisa. "A missão é sua, {n}. Pela tradição, três vão. Escolha dois."
+
+Dez campistas ficam de pé.`,o:()=>[{t:'Conhecer os dez',k:'bz',fx:sorteia,go:'esc'}]};
+function sorteia(){const ids=mist(Object.keys(GENTE)),L=id=>laco(G.deus,GENTE[id].d),r=[];const add=(f,n)=>ids.filter(i=>f(i)&&!r.includes(i)).slice(0,n).forEach(i=>r.push(i));add(i=>L(i)==='ir',1);add(i=>L(i)==='al',4);add(i=>L(i)==='rv',2);add(()=>1,10-r.length);G.pool=mist(r);G.af={};r.forEach(i=>G.af[i]={ir:2,al:1,rv:-1}[L(i)]||0);G.sel=[]}
+const cartao=(id,on)=>{const g=GENTE[id],l=laco(G.deus,g.d);return`<div class="car${on?' on':''}"><h3>${g.n}</h3><span class="s">${DEUS[g.d].n}. Ajuda em ${AT[g.a]}. ${{ir:g.d===G.deus?(g.g==='f'?'Sua meia-irmã':'Seu meio-irmão'):'',al:'Aliança entre os pais',rv:'Rixa entre os pais'}[l]||'Sem laço'}</span><p>${g.b}</p><p class="s"><b>${g.sk[0]}</b>: ${descC(g)}.</p><button data-g="${id}" aria-pressed="${!!on}">${on?'Escolhid'+(g.g==='f'?'a':'o'):'Escolher'}</button></div>`};
+S.esc={h:'Escolha dois',v:'manha',t:()=>'A rixa ou a aliança entre os pais divinos define como o laço começa. O resto é com você.',x:()=>'<div id="cs10"></div>',
+ pos:()=>{const b=document.querySelector('.ops button'),d=()=>{$('cs10').innerHTML=G.pool.map(i=>cartao(i,G.sel.includes(i))).join('');b.disabled=G.sel.length!==2;b.textContent=G.sel.length===2?`Partir com ${G.sel.map(i=>GENTE[i].n.split(' ')[0]).join(' e ')}`:`Escolha mais ${2-G.sel.length}`;$('cs10').querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>{const i=x.dataset.g;Som.e('toque');G.sel=G.sel.includes(i)?G.sel.filter(y=>y!==i):[...G.sel,i].slice(-2);d();document.querySelector(`[data-g="${i}"]`).focus({preventScroll:true})})};d()},
+ o:()=>[{t:'Escolha 2',k:'bz',fx:()=>{G.grupo=G.sel.map(id=>({id,e:0}))},go:'hub'}]};
+S.hub={h:'Uma tarde para se preparar',v:'manha',t:()=>{const n=3-(G.fl.at||0);return n>0?`${n===3?com(0,(p)=>p+' já está de mochila pronta. ')+com(1,p=>p+' está tentando fechar a dela sentando em cima.')+'\n\n':''}Há tempo para mais ${n} ${n>1?'atividades':'atividade'} antes do anoitecer.`:'O sol se põe. Quíron chama vocês ao estacionamento, com cara de quem vai pedir desculpas.'},
+ o:()=>{const f=G.fl;return(f.at||0)<3?[!f.a1&&{t:'Arena',s:'Enfrentar um boneco que ninguém devia usar. Dá dracmas e prática',fx:()=>{f.at=(f.at||0)+1;f.a1=1},cb:'treino',go:'h1'},!f.a2&&{t:'Forja',s:'Melhorar sua arma',fx:()=>{f.at=(f.at||0)+1;f.a2=1},go:'h2'},!f.a3&&{t:'Enfermaria',s:'Conseguir suprimentos',fx:()=>{f.at=(f.at||0)+1;f.a3=1},go:'h3'},!f.a4&&{t:'Bosque',s:'Uma dríade quer falar com você',fx:()=>{f.at=(f.at||0)+1;f.a4=1},go:'h4'},!f.a5&&{t:'Casa Grande',s:'Pesquisar sobre vozes e nomes',fx:()=>{f.at=(f.at||0)+1;f.a5=1},go:'h5'},{t:'Porta-malas da Dona Obólia',s:'Loja. Não gasta tempo',fx:()=>{G.ret='hub'},go:'loja'}]:[{t:'Ir ao estacionamento',k:'bz',go:'e0'}]}};
+S.h1={v:'manha',in:()=>{ouro(10);dar('fumaca')},t:()=>`O boneco nº 8 cai de cara e continua apitando, com menos convicção.
+
+"Ninguém o derrotava desde agosto", diz o instrutor da arena. "Ninguém o usava desde agosto, também. Tem um bilhete."`,o:()=>[{t:'Voltar',go:'hub'}]};
+S.h2={v:'manha',in:()=>{G.arma.up++;nota(`${ARMA[G.arma.id].n} +${G.arma.up}`)},t:()=>`A forja está um caos. Há um buraco no teto com formato de alguma coisa grande e alada. Perguntar rende três suspiros e um "nem comece".
+
+Uma garota de máscara de solda pega sua arma, faz careta, trabalha dez minutos e a devolve cantando de quente.
+
+"Agora ela corta. Antes ela sugeria."`,o:()=>[{t:'Voltar',go:'hub'}]};
+S.h3={v:'manha',in:()=>{dar('ambrosia',2);dar('kit')},t:()=>`A enfermaria tem cheiro de limão e nove camas ocupadas. Nove crianças que não dizem nada.
+
+Você enrola gaze durante uma hora. Quando sai, uma delas puxa sua manga e coloca um biscoito na sua mão. Ela não sabe mais como se chama, mas sabe que você vai viajar.`,o:()=>[{t:'Voltar',go:'hub'}]};
+S.h4={v:'manha',in:()=>dar('bolota'),t:()=>`A dríade mora num carvalho muito velho, e por isso é muito fofoqueira.
+
+"Vai para o oeste? Então leve isto." Ela põe uma bolota na sua mão. Ela está quente. "Veio de um bosque que não existe mais. Um rei o derrubou para fazer um salão de jantar. A senhora do trigo o amaldiçoou: ele come, come e come. E nunca acaba."
+
+Ela se inclina.
+
+"Só há uma coisa que ele nunca comeu: o que ele mesmo derrubou."`,o:()=>[{t:'Guardar a bolota',go:'hub'}]};
+S.h5={v:'manha',in:()=>{G.fl.livro=1;dar('nectar')},t:()=>`A biblioteca da Casa Grande é um armário com ambições. Depois de uma hora brigando com as letras, que dançam para todo semideus, você acha uma nota de rodapé:
+
+<i>Nem toda voz do céu é de um deus. Há quem não crie nada, só repita. Mora onde terra, mar e céu se encontram, no centro do mundo, numa casa que não conhece porta fechada.</i>
+
+O nome estava embaixo. Alguém rasgou a página. Ou, você pensa, olhando melhor, a tinta foi embora sozinha.`,o:()=>[{t:'Voltar',go:'hub'}]};
+
+/* --- LOJA --- */
+S.loja={h:'Porta-malas da Dona Obólia',v:'estrada',t:()=>`Dona Obólia é uma harpia aposentada, de óculos de gatinho, que vende de tudo no porta-malas de um sedã de 1987. Ninguém sabe como ela chega antes de vocês a todo lugar.
+
+"${pega(['Não aceito fiado, cartão nem profecia.','Foi roubado? Que palavra feia. Foi libertado.','Leve dois e morra menos.','Para você, faço o mesmo preço que faço para todo mundo.'])}"`,x:()=>'<div id="lj"></div>',
+ pos:()=>{const d=()=>{const up=6+G.arma.up*6,L=['ambrosia','nectar','cafe','kit','fogo','fumaca','moeda','jaqueta','peitoral','manto','apito','brinco','fita'].filter(i=>!(ITEM[i].eq&&G.inv[i]));$('lj').innerHTML=`<p><b>${G.ouro} dracmas</b></p><div class="lin"><div><b>Melhorar ${ARMA[G.arma.id].n}${G.arma.up?' +'+G.arma.up:''}</b><br><span class="s">${G.arma.up>3?'Já está no máximo.':'+1 para acertar e +1 de dano'}</span></div><button data-up ${G.ouro<up||G.arma.up>3?'disabled':''}>${up}</button></div>`+L.map(i=>`<div class="lin"><div><b>${ITEM[i].n}</b>${G.inv[i]?` (tem ${G.inv[i]})`:''}<br><span class="s">${ITEM[i].t}</span></div><button data-i="${i}" aria-label="Comprar ${ITEM[i].n}" ${G.ouro<ITEM[i].pr?'disabled':''}>${ITEM[i].pr}</button></div>`).join('')+['martelo','leque','livro'].filter(a=>a!==G.arma.id).map(a=>`<div class="lin"><div><b>${ARMA[a].n}</b><br><span class="s">d${ARMA[a].d}. ${ARMA[a].t} Troca a sua arma e mantém a melhoria.</span></div><button data-w="${a}" ${G.ouro<ARMA[a].pr?'disabled':''}>${ARMA[a].pr}</button></div>`).join('');
+  const q=(s,f)=>$('lj').querySelectorAll(s).forEach(b=>b.onclick=()=>{f(b.dataset);Som.e('ouro');salvar();barra();d()});q('[data-up]',()=>{G.ouro-=up;G.arma.up++});q('[data-i]',x=>{G.ouro-=ITEM[x.i].pr;G.inv[x.i]=(G.inv[x.i]||0)+1;const e=ITEM[x.i].eq;if(e&&(!G[e]||(ITEM[x.i].def||0)>=(ITEM[G[e]].def||0)))G[e]=x.i});q('[data-w]',x=>{G.ouro-=ARMA[x.w].pr;G.arma.id=x.w})};d()},o:()=>[{t:'Fechar o porta-malas',k:'bz',go:()=>G.ret}]};
+
+/* --- ESTRADA --- */
+S.e0={cap:'3. A gente foge num caminhão de sorvete',h:'A gente foge num caminhão de sorvete',v:'estrada',in:()=>Som.e('buzina'),t:()=>`O caminhão se chama <b>Genoveva</b>. O chalé de Hefesto a construiu para fugas discretas. Ela é rosa, tem uma casquinha de um metro no teto e toca um jingle que não desliga.
+
+"A Névoa esconde bem", garante Bartô, entregando a chave. "Os mortais veem uma van comum. Os monstros veem..." Ele olha para a casquinha. "Dirijam rápido."
+
+${com(0,(p)=>`${p} pega o banco do meio. `)}${com(1,(p)=>`${p} fica com a janela e com o mapa, nesta ordem de importância.`)}
+
+O que vocês sabem: três noites. A crocota vinha do oeste. No seu sonho, a casa ficava num lugar plano, plano, plano.
+
+"Oeste, então", você diz.
+
+Genoveva toca o jingle. É quase um sim.`,o:()=>[{t:'Pegar a estrada',k:'bz',nv:1,go:'e1'}]};
+S.e1={h:'Primeira noite',v:'estrada',in:()=>cansa(1),t:()=>`Pensilvânia, três da manhã. Neve, caminhões, um outdoor de advogado que é claramente um ciclope.
+
+Alguém precisa ficar acordado com você. Com quem você conversa?`,o:()=>[...ok().map(p=>({t:'Conversar com '+pr(p),fx:()=>{G.fala=p.id;G.dep='ev1'},go:'papo'})),{t:'Mandar os dois dormirem e dirigir em silêncio',s:'Cansaço +1',fx:()=>{cansa(1);todos(1)},go:'ev1'}]};
+S.papo={v:'estrada',t:()=>GENTE[G.fala].c1[0],o:()=>{const c=GENTE[G.fala].c1;return[c[1],c[2]].map(x=>({t:x[0],fx:()=>{G.resp=x[1];afin(G.fala,x[2])},go:'papo2'}))}};
+S.papo2={v:'estrada',t:()=>G.resp,o:()=>[{t:'Seguir viagem',go:()=>G.dep}]};
+/* encontros sorteados */
+const EVS=['evped','evesp','evlava','evradio','evnev'];
+const evento=dep=>{G.dep2=dep;const l=EVS.filter(e=>!G.ev.includes(e)),e=pega(l);G.ev.push(e);return e};
+S.ev1={v:'estrada',t:()=>`O sol nasce cor de ferrugem. No rádio, só estática, e, por baixo dela, alguém murmurando nomes. Você desliga. O murmúrio leva um segundo a mais para parar.
+
+Genoveva reduz sozinha. Há alguma coisa adiante.`,o:()=>[{t:'Ver o que é',go:()=>evento('o1')}]};
+S.evped={h:'Pedágio',v:'estrada',t:()=>`A cabine de pedágio tem um único atendente e um único olho.
+
+"Três dracmas por roda", diz o ciclope, sem tirar o olho da palavra cruzada. "Ou uma resposta. Oito letras: <i>tem boca e não fala, tem leito e não dorme</i>."
+
+Você conta nos dedos. "Rio tem três letras."
+
+"Eu sei", ele diz, angustiado. "Estou nisso desde ontem."`,o:()=>[{t:'Ajudar com a palavra cruzada',a:'ast',d:13,ok:'evped1',no:'evped2'},{t:'Pagar as 12 dracmas',off:G.ouro<12,fx:()=>ouro(-12),go:()=>G.dep2},{t:'Acelerar',a:'agi',d:14,ok:'evseg',no:'evped2'}]};
+S.evped1={v:'estrada',in:()=>{ouro(9);dar('cafe')},t:()=>`"Corrente", você diz. "Está errado, mas cabe."
+
+O ciclope escreve. Conta as letras. Uma lágrima única e enorme desce. "Cabe", ele sussurra. Ele levanta a cancela, devolve um troco que vocês não pagaram e ainda dá um café.`,o:()=>[{t:'Seguir',go:()=>G.dep2}]};
+S.evped2={v:'estrada',in:()=>{machuca(6);cansa(1)},t:()=>`O ciclope se levanta, levando a cabine junto, já que não cabia direito nela. Vocês fogem com um retrovisor a menos e a cancela a mais.`,o:()=>[{t:'Seguir',go:()=>G.dep2}]};
+S.evseg={v:'estrada',t:()=>'Genoveva arranca, tocando o jingle na maior altura. O ciclope fica para trás e escreve alguma coisa no jornal. Talvez "sorvete". Também tem oito letras.',o:()=>[{t:'Seguir',go:()=>G.dep2}]};
+S.evesp={h:'O milharal errado',m:'tensao',v:'estrada',t:()=>`Milharal em dezembro. Verde. Isso devia ter sido o primeiro sinal.
+
+No meio dele, há um espantalho com um prato vazio nas mãos. Quando vocês passam, ele vira a cabeça. Quando olham de novo, ele está mais perto, e todas as barrigas roncam ao mesmo tempo.`,o:()=>[{t:'Enfrentar',cb:'espantalho',go:'evesp1'},{t:'Encher o prato dele com o que vocês têm',s:G.inv.ambrosia?'Gasta 1 Ambrosia':'Você não tem Ambrosia',off:!G.inv.ambrosia,fx:()=>{tira('ambrosia');todos(1)},go:'evesp2'},{t:'Fugir pelo milho',a:'agi',d:13,ok:()=>'evseg2',no:'evesp3'}]};
+S.evesp1={v:'estrada',in:()=>{ouro(12);dar('fogo')},t:()=>'A palha se espalha ao vento. No bolso do casaco vazio há dracmas e um frasco com aviso de "NÃO AGITAR". Você para de agitar.',o:()=>[{t:'Seguir',go:()=>G.dep2}]};
+S.evesp2={v:'estrada',in:()=>dar('fita'),t:()=>`O espantalho olha para o prato cheio. Não come. Só segura, com cuidado, como se fosse a primeira vez que alguém lembrava.
+
+Então tira do próprio pescoço uma fita muito antiga e a amarra no seu pulso.`,o:()=>[{t:'Vestir a fita e seguir',fx:()=>{G.amu='fita'},go:()=>G.dep2}]};
+S.evesp3={v:'estrada',in:()=>{cansa(2)},t:()=>'Você corre em círculos por uma hora, e o milho muda de lugar. Saem do outro lado com fome, frio e uma espiga no capuz.',o:()=>[{t:'Seguir',go:()=>G.dep2}]};
+S.evseg2={v:'estrada',in:()=>ouro(4),t:()=>'Você corta caminho por onde o milho não quer que você corte. Do outro lado, há quatro dracmas no chão e nenhum espantalho. Só o prato, virado para baixo.',o:()=>[{t:'Seguir',go:()=>G.dep2}]};
+S.evlava={h:'Lava-rápido da náiade',v:'estrada',t:()=>`Um lava-rápido sozinho, funcionando na neve. A dona é uma náiade de botas de borracha que perdeu o rio para um shopping.
+
+"Lavo o carro e lavo o azar", ela oferece. "Mas a água está congelando no cano principal. Quem me ajuda ganha a lavagem completa."`,o:()=>[{t:'Quebrar o gelo do cano',a:'for',d:13,ok:'evlava1',no:'evlava2'},{t:'Aquecer a água com seu poder',a:'esp',d:13,ok:'evlava1',no:'evlava2'},{t:'Agradecer e seguir',go:()=>G.dep2}]};
+S.evlava1={v:'estrada',in:()=>{cansa(-3);cura(15);if(G.ru)ruina(-1)},t:()=>'A água sai morna, com cheiro de rio de verão. Leva embora a lama, a dor no ombro e uma ideia ruim que você vinha tendo sobre si mesm[o|a]. Genoveva brilha. O jingle afina.',o:()=>[{t:'Seguir',go:()=>G.dep2}]};
+S.evlava2={v:'estrada',in:()=>{machuca(4);cura(8)},t:()=>'O cano explode. A náiade ri tanto que lava vocês de graça mesmo assim. Todos. Com o vidro aberto.',o:()=>[{t:'Seguir, pingando',go:()=>G.dep2}]};
+S.evradio={h:'Pedidos do ouvinte',m:'tensao',v:'estrada',t:()=>`O rádio liga sozinho.
+
+<i>"...e o próximo recado é para {n}, que está na estrada, numa van que canta. Alguém em casa pergunta se você está comendo direito."</i>
+
+A voz do locutor é a voz de quem criou você. A mesma pausa. O mesmo cansaço de terça-feira.
+
+<i>"Diga seu nome completo no ar e a gente completa a ligação."</i>`,o:()=>[{t:'Responder só para ouvir mais um pouco',s:'Vida cheia, Ruína +1',k:'fg',fx:()=>{ruina(1);cura(99)},go:'evradio1'},{t:'Rastrear de onde vem o sinal',a:'ast',d:14,ok:'evradio2',no:'evradio3'},{t:'Desligar',a:'esp',d:12,ok:'evradio3b',no:'evradio3'}]};
+S.evradio1={v:'estrada',t:()=>'Você não diz o nome completo. Mas fica dez minutos ouvindo alguém perguntar se você levou casaco. Quando o rádio se cala, seu rosto está molhado e você se sente melhor. É a armadilha mais gentil do mundo.',o:()=>[{t:'Seguir',go:()=>G.dep2}]};
+S.evradio2={v:'estrada',in:()=>{G.fl.sinal=1;todos(1)},t:()=>'O sinal não vem de uma torre. Vem de todas. Mas é mais forte a oeste, bem no meio do mapa, num ponto onde não devia haver nada. Você marca com um X.',o:()=>[{t:'Seguir',go:()=>G.dep2}]};
+S.evradio3={v:'estrada',in:()=>{G.br=Math.max(0,G.br-4);cansa(1)},t:()=>'O rádio só desliga quando alguém arranca o fio. O silêncio, depois, é pior.',o:()=>[{t:'Seguir',go:()=>G.dep2}]};
+S.evradio3b={v:'estrada',in:()=>todos(1),t:()=>'"Se fosse você, teria reclamado da minha música", você diz ao rádio, e aperta o botão. Ele obedece. Ninguém no banco comenta, mas alguém lhe passa um biscoito.',o:()=>[{t:'Seguir',go:()=>G.dep2}]};
+S.evnev={h:'Monstros demais',v:'estrada',t:()=>`Numa parada, um velho esfrega o balcão. Ele tem escamas no pescoço e não faz questão de esconder.
+
+"Sou aposentado, relaxa", diz. "Mas ouve um conselho. Meu primo virou pó na terça. Na quinta estava aqui, pedindo panqueca. Antes levava anos." Ele baixa a voz. "Alguém deixou uma porta aberta lá embaixo. E a dona da casa está acordando."`,o:()=>[{t:'"Dona de que casa?"',a:'pre',d:13,ok:'evnev1',no:'evnev2'},{t:'Pagar as panquecas e ir embora',s:'4 dracmas, Cansaço −2',off:G.ouro<4,fx:()=>{ouro(-4);cansa(-2)},go:()=>G.dep2},{t:'Ir embora',go:()=>G.dep2}]};
+S.evnev1={v:'estrada',in:()=>{dar('ambrosia');G.fl.terra=1},t:()=>'Ele aponta para o chão, com o dedo tremendo. Só isso. Depois empacota comida para viagem e não aceita pagamento. "Se der certo", ele pede, "esqueçam que estive do lado errado."',o:()=>[{t:'Seguir',go:()=>G.dep2}]};
+S.evnev2={v:'estrada',t:()=>'"Esquece", ele diz, e vira a placa para FECHADO. O chão treme de leve. Pode ter sido um caminhão.',o:()=>[{t:'Seguir',go:()=>G.dep2}]};
+
+/* --- OHIO --- */
+S.o1={cap:'4. O pior rodízio do estado de Ohio',h:'O pior rodízio do estado de Ohio',m:'tensao',v:'buffet',t:()=>`Genoveva morre em Sandusky, em frente ao único prédio iluminado num raio de quilômetros. O letreiro diz:
+
+<b>À VONTADE. COMA ATÉ DIZER CHEGA. (NINGUÉM DIZ CHEGA.)</b>
+
+Pela janela, há umas quarenta pessoas comendo. Ninguém conversa. Ninguém para. Um homem mastiga o guardanapo.
+
+${fala(0,0)}
+
+A profecia falava de um rei sem fartura. Você olha para o letreiro. O destino não é muito sutil.`,o:()=>[{t:'Entrar pela frente',go:'o2'},{t:'Entrar pela cozinha',a:'agi',d:13,ok:'o2k',no:'o2'}]};
+S.o2={m:'tensao',v:'buffet',t:()=>`A garçonete recebe vocês com um sorriso colado. No crachá está escrito <b>MESTRA</b>. Enquanto fala, o cabelo dela passa de castanho a ruivo, e depois a uma crina, por um segundo.
+
+"Bem-vindos ao À Vontade. Não sentem", ela sussurra, sem mexer o sorriso. "Não comam. E, se comerem, nunca digam que estão satisfeitos. Ele odeia essa palavra."
+
+No fundo do salão, há um trono feito de cadeiras de bebê empilhadas. Nele, um homem enorme, de coroa de papel, come um peru, a travessa do peru e a mesa.`,o:()=>[{t:'Conversar com Mestra',a:'pre',d:13,ok:'o3m',no:'o3n'},{t:'Dar uma olhada no frigorífico',a:'agi',d:14,ok:'o2k',no:'o3n'},{t:'Ir direto ao rei',go:'o4'}]};
+S.o2k={h:'O frigorífico',m:'tensao',v:'buffet',in:()=>{if(!G.fl.friz){G.fl.friz=1;ouro(6)}},t:()=>`Atrás dos presuntos pendurados, há prateleiras de potes de vidro. Cada um tem uma etiqueta e, dentro, alguma coisa que parece fumaça e soa como alguém chamando de longe.
+
+JÉSSICA M. TOBIAS. ANA LÚCIA. PENÉLOPE R.
+
+Nomes. São nomes. Metade dos potes está vazia, lambida até o fundo.
+
+Um deles se mexe quando você chega perto. Dentro, bem baixinho, uma voz de criança recita a página de um gibi.
+
+Mas a etiqueta está rasgada, e o pote, vazio. É só o eco. O nome de Owen esteve aqui e foi levado para outro lugar.`,o:()=>[{t:'Abrir todos os potes cheios',a:'for',d:12,ok:'o3p',no:'o3n'},{t:'Voltar ao salão e achar a garçonete',go:'o3m'}]};
+S.o3p={m:'tensao',v:'buffet',in:()=>{G.fl.potes=1;todos(1)},t:()=>`Você arranca as tampas. Os nomes sobem como vaga-lumes e fogem pela ventilação, cada um para a sua casa. Em algum lugar do país, vinte crianças acabam de lembrar como se chamam.
+
+No salão, alguém enorme para de mastigar.
+
+"<b>QUEM</b>", pergunta uma voz de poço, "<b>MEXEU NA MINHA SOBREMESA?</b>"`,o:()=>[{t:'Ir encará-lo',go:'o4'}]};
+S.o3m={m:'tensao',v:'buffet',in:()=>{G.fl.mestra=1},t:()=>`Mestra puxa você para trás da máquina de refrigerante.
+
+"Ele é meu pai", ela diz. "O rei Erisícton. Ele derrubou o bosque de Deméter para fazer um salão de banquetes, e ela lhe deu fome. Só fome, para sempre. Ele vendeu o reino para comer. Depois me vendeu. Eu mudo de forma, fujo, volto, e ele me vende de novo. São três mil anos disso."
+
+"Por que você volta?"
+
+Ela leva um tempo.
+
+"Porque um dia ele foi só o meu pai." Ela limpa o balcão, que já está limpo. "Se alguém lhe desse uma coisa que ele não pudesse comer... acho que ele descansaria. Acho que eu também."`,o:()=>[G.inv.bolota&&{t:'Mostrar a bolota do bosque sagrado',k:'bz',go:'o5b'},{t:'"Vou dar um jeito." Ir até o rei',go:'o4'}]};
+S.o3n={m:'tensao',v:'buffet',in:()=>{machuca(4)},t:()=>`Uma bandeja cai. Quarenta cabeças se viram. Quarenta bocas continuam mastigando.
+
+"<b>CLIENTES NOVOS!</b>", ruge o trono. Um garfo do tamanho de um remo passa raspando por você e crava na parede. "<b>TRAGAM CADEIRAS!</b>"`,o:()=>[{t:'Aceitar o convite',go:'o4'}]};
+S.o4={h:'O rei sem fartura',m:'tensao',v:'buffet',t:()=>`De perto, Erisícton é magro. É isso que assusta. Um rei imenso de pele sobrando, com a barriga funda de quem não come há séculos.
+
+"Semideus!", ele diz, encantado. "O nome de vocês tem gosto de trovoada. Compro toda semana. Fresquinhos." Ele lambe um dedo, depois morde o dedo, depois se distrai com a toalha. "A Voz os manda em potes. Eu pago com silêncio. Aqui ninguém fala, então ninguém comenta. Bom negócio."
+
+Ele se inclina. O trono range.
+
+"Qual é o seu, criança? Fala bem devagar."`,o:()=>[G.inv.bolota&&{t:'Oferecer a bolota',k:'bz',go:'o5b'},{t:'Convencê-lo a provar o próprio cardápio, letra miúda inclusa',a:'ast',d:15,b:G.fl.mestra?2:0,ok:'o5a',no:'o5f'},{t:'Perguntar o nome da filha dele',a:'pre',d:G.fl.mestra?13:17,ok:'o5c',no:'o5f'},DEUS[G.deus].n==='Deméter'&&{t:'"Minha mãe mandou lembranças"',s:'Deméter. Ele fica apavorado',k:'bz',go:'o5b'},{t:TENT.ohio[G.def],s:`${DEF[G.def].n}. Ruína +1`,k:'fg',fx:()=>ruina(1),go:'o5t'},{t:'Sacar a arma',cb:'erisicton',go:'o6'}]};
+S.o5a={m:'tensao',v:'buffet',in:()=>{G.fl.weakE=1},t:()=>`"Aqui diz <i>tudo à vontade</i>", você observa, com o cardápio na mão. "Tudo mesmo?"
+
+"TUDO!"
+
+"Então isto também." Você empurra o cardápio. Ele come. "E a regra que obriga as pessoas a ficar?" Ele come a regra. A placa. O contrato com a Voz, até a metade.
+
+As portas se destrancam sozinhas. Quarenta pessoas piscam, largam os garfos e saem correndo na neve.
+
+O rei percebe, tarde demais, o que engoliu.`,o:()=>[{t:'Agora sim, lutar. Ele está passando mal',cb:'erisicton',fx:()=>{G.fl.meia=1},go:'o6'}]};
+S.o5b={h:'O que ele nunca comeu',m:'fim',v:'buffet',in:()=>{if(G.inv.bolota)tira('bolota');G.fl.paz1=1;if(G.ru)ruina(-1);todos(1)},t:()=>`${DEUS[G.deus].n==='Deméter'?'Você se ajoelha e toca o carpete horrendo. Uma raiz atravessa o piso. No meio dela, uma bolota.\n\n':''}O rei vê a bolota na sua palma e, pela primeira vez em três mil anos, fecha a boca.
+
+"Isso é do bosque", ele diz. Bem baixo.
+
+"É. Não é de comer."
+
+"Não", ele concorda. A mão dele treme. "É de plantar."
+
+Mestra traz um vaso. Era uma saladeira. Os dois enterram a semente juntos, desajeitados, sujando a coroa de terra. Quando terminam, o rei fica olhando. Só olhando. A barriga dele não ronca.
+
+Quarenta pessoas largam os garfos. Alguém, lá no fundo, diz: "Estou satisfeito". E nada acontece.`,o:()=>[{t:'Perguntar sobre a Voz',go:'o6'}]};
+S.o5c={m:'tensao',v:'buffet',in:()=>{G.fl.meia=1},t:()=>`"Você come nomes", você diz. "Qual é o da sua filha?"
+
+O rei abre a boca. Fecha. Olha para a garçonete, que parou no meio do salão com a bandeja contra o peito.
+
+"Eu...", ele diz. "Eu devo ter comido."
+
+O rosto dela se quebra. O dele também. E a fome, que mora nele há mais tempo do que ele mesmo, aproveita a brecha e assume o controle.`,o:()=>[{t:'Lutar contra a fome',cb:'erisicton',go:'o6'}]};
+S.o5f={m:'tensao',v:'buffet',in:()=>machuca(5),t:()=>`"<b>ENTRADA</b>", decide o rei, apontando para você. "<b>PRATO PRINCIPAL</b>", para os outros dois.
+
+Ele vira a mesa. Depois come a mesa.`,o:()=>[{t:'Lutar',cb:'erisicton',go:'o6'}]};
+S.o5t={m:'tensao',v:'buffet',in:()=>{G.fl.meia=1;todos(-1)},t:()=>`Você cede. É fácil. É como descer uma escada rolante.
+
+Quando se dá conta, está de pé sobre a mesa, com a coroa de papel na cabeça, e o rei ri e aplaude. "Está vendo?", ele diz. "Você também tem fome."
+
+O susto na cara dos seus amigos dói mais do que qualquer garfo. Mas o rei baixou a guarda.`,o:()=>[{t:'Atacar agora',cb:'erisicton',go:'o6'}]};
+S.o6={h:'Nota fiscal',v:'buffet',in:()=>{G.fl.meia=0;dar('recibo');ouro(16);G.br=brM();cura(12)},t:()=>`${G.fl.paz1?'O rei aponta para a gaveta do caixa sem tirar os olhos da saladeira.':'O rei encolhe até caber na própria coroa e adormece no tapete, enfim quieto. Mestra o cobre com uma toalha de mesa.'}
+
+Na gaveta há um recibo, com uma mordida no canto:
+
+<b>12 NOMES FRESCOS. ORIGEM: CENTRAL. LEBANON, KANS</b>
+
+"Kansas", completa Mestra. "Ela telefona às quintas. Tem uma voz bonita. Triste. Uma vez perguntou meu nome e disse que ia guardar para mim, caso eu esquecesse."
+
+Ela lhe entrega uma marmita. "É de verdade", promete. "Fui eu que fiz."
+
+O rei disse o que come. Um verso já foi.`,o:()=>[{t:'De volta à estrada',k:'bz',nv:1,go:'e2'}]};
+
+/* --- INDIANA --- */
+S.e2={cap:'5. Zeus dirige um caminhão monstro. Não é Zeus',h:'Segunda noite',v:'estrada',in:()=>{cansa(2);cura(10)},t:()=>`Indiana é plana como um pedido de desculpas mal feito. Vocês dividem a marmita no capô quente.
+
+Você confere, mais uma vez, se ainda lembra dos nove nomes. Lembra. Demora um pouco mais do que ontem.`,o:()=>[...ok().map(p=>({t:'Conversar com '+pr(p),fx:()=>{if(G.fl['p_'+p.id]||G.fala===p.id){G.resp=GENTE[p.id].c2;afin(p.id,1)}G.fl2=G.fala===p.id;G.fala=p.id;G.dep='a1'},go:()=>G.fl2?'papo2':'papo'})),{t:'Dormir um pouco',s:'Cansaço −2, Vida +10',fx:()=>{cansa(-2);cura(10)},go:'a1'}]};
+S.a1={h:'Zeus dirige um caminhão monstro. Não é Zeus',v:'arena',t:()=>`Vocês voltam do banheiro do posto, e Genoveva não está mais lá.
+
+No lugar dela há marcas de pneu da altura de uma pessoa e um panfleto:
+
+<b>HOJE! SÓ HOJE! TODO DIA! O REI DO TROVÃO! 40 TONELADAS DE FÚRIA DIVINA! ELE É ZEUS!*</b>
+
+O asterisco leva a uma letra minúscula: <i>*na opinião dele</i>.
+
+Do estádio, ao longe, vem um estrondo. Depois outro. Depois, muito fraquinho, um jingle de sorvete.
+
+No estacionamento, um sedã de 1987 pisca o farol. Dona Obólia abana as asas.`,o:()=>[{t:'Visitar a Dona Obólia',s:'Loja',fx:()=>{G.ret='a1'},go:'loja'},{t:'Entrar no estádio',k:'bz',go:'a2'}]};
+S.a2={h:'O Rei do Trovão',m:'tensao',v:'arena',t:()=>`Trinta mil pessoas gritam. No centro da arena, um homem de barba colada e capa de lantejoulas dirige um caminhão com rodas de três metros, chamado ZEUS II, arrastando caldeirões de bronze por correntes. Cada batida soa como trovoada.
+
+"<b>EU SOU ZEUS!</b>", ele berra. "<b>O OLIMPO ESTÁ VAGO! EU ASSUMI!</b>"
+
+${fala(1,0)}
+
+Genoveva está no meio da pista, com um laço em cima. Ela é o próximo número. O número é "ser esmagada".
+
+Salmoneu, rei de Élis. Ele já fez isso uma vez. O Zeus de verdade respondeu com um raio. Hoje ninguém responde.`,o:()=>[{t:'Rastejar por baixo e soltar os caldeirões',a:'agi',d:14,ok:'a3s',no:'a3f'},{t:'Desafiá-lo no microfone, diante de todos',a:'pre',d:15,ok:'a3d',no:'a3f'},{t:'Pular dentro de Genoveva e dirigir',a:'for',d:14,ok:'a3g',no:'a3f'},{t:TENT.arena[G.def],s:`${DEF[G.def].n}. Ruína +1`,k:'fg',fx:()=>ruina(1),go:'a3t'}]};
+S.a3s={m:'tensao',v:'arena',in:()=>{G.fl.meia=1;todos(1)},t:()=>`Você rola para baixo do ZEUS II em movimento, o que não consta de nenhum folheto. Uma corrente. Duas. Três.
+
+O último caldeirão se solta, e o trovão acaba. Trinta mil pessoas ouvem, com clareza, o barulho real do rei: um motor engasgado e um homem de meia-idade ofegando.
+
+"Isso... faz parte do show!", ele grita. A voz sai fina.`,o:()=>[{t:'Encerrar o show',cb:'salmoneu',go:'a4'}]};
+S.a3d={m:'tensao',v:'arena',in:()=>{G.fl.meia=1;G.fl.publico=1},t:()=>`Você pega o microfone do vendedor de pipoca.
+
+"Se o senhor é Zeus", você pergunta, e o estádio inteiro escuta, "por que precisa <i>dizer</i>?"
+
+Silêncio. Uma criança na primeira fila repete: "É, por quê?" A pergunta sobe pela arquibancada, uma fileira de cada vez.
+
+A barba dele descola de um lado.`,o:()=>[{t:'Ele não gostou. Lutar',cb:'salmoneu',go:'a4'}]};
+S.a3g={m:'tensao',v:'arena',in:()=>{G.fl.meia=1;Som.e('buzina')},t:()=>`Você salta para o volante. Genoveva liga na primeira, ofendida até a alma.
+
+O que vem a seguir os mortais vão descrever como "uma van muito agressiva". Ela passa entre as rodas do ZEUS II, arranca o para-choque dele com a casquinha e buzina o jingle na cara do rei do trovão.
+
+A torcida enlouquece. Pela van.`,o:()=>[{t:'Terminar o serviço',cb:'salmoneu',go:'a4'}]};
+S.a3f={m:'tensao',v:'arena',in:()=>{machuca(7);const p=ok();if(p.length&&rnd(3)===1)acid(pega(p))},t:()=>`"<b>INVASORES!</b>", berra o falso Zeus, eufórico. "<b>UM SACRIFÍCIO! EU NEM TINHA PEDIDO!</b>"
+
+Os holofotes acham vocês. Os caldeirões também.`,o:()=>[{t:'Lutar',cb:'salmoneu',go:'a4'}]};
+S.a3t={m:'tensao',v:'arena',in:()=>{G.fl.meia=1},t:()=>`Você faz exatamente o que não devia, na maior velocidade possível, diante de trinta mil testemunhas.
+
+É glorioso. Também é o motivo de o portão leste não existir mais. Quando a poeira baixa, seus amigos olham para você como se olha para um cachorro que mordeu uma visita ruim.`,o:()=>[{t:'Aproveitar a confusão',cb:'salmoneu',go:'a4'}]};
+S.a4={h:'O trovão era fita',v:'arena',in:()=>{G.fl.meia=0;dar('fitak');ouro(20);cura(12);G.br=brM()},t:()=>`O caminhão tomba com um suspiro. Salmoneu senta no estribo e tira a barba. Sem ela, parece um tio.
+
+"Eu tinha uma fita", ele conta, e lhe mostra uma cassete. "O trovão <i>dele</i>. De verdade. Uma moça me vendeu por telefone. Disse que tem todas as vozes que já foram ditas, guardadas numa casa. Que os deuses não iam sentir falta, porque foram embora sem apagar a luz."
+
+Ele olha para as arquibancadas, que se esvaziam.
+
+"Eu só queria que alguém olhasse para cima quando eu falasse."`,o:()=>[{t:'"Tenta falar com a sua voz."',s:'Ele merece um conselho',fx:()=>{G.fl.perd=1;todos(1);dar('fogo')},go:'a5'},{t:'Tomar a coroa e o dinheiro da bilheteria',s:'+15 dracmas, Ruína +1',k:'fg',fx:()=>{ouro(15);ruina(1)},go:'a5'},{t:'Deixá-lo ali e buscar Genoveva',go:'a5'}]};
+S.a5={v:'arena',t:()=>`${G.fl.perd?'Ele pensa. Limpa a garganta. "Boa noite, Indiana", diz, com a própria voz, para um estádio quase vazio. Um velhinho aplaude. Salmoneu lhe entrega um frasco que era "para o grande final".\n\n':''}Uma casa com todas as vozes já ditas. Um telefone. Kansas.
+
+"Isso não parece a Éris", você diz. "Ela joga coisas na festa. Não fica em casa atendendo telefone."
+
+"Quem conhece todo mundo que já foi expulso de festa?", pergunta alguém do grupo.
+
+Genoveva responde por vocês: a tela do painel, que só mostrava sabores, agora mostra um endereço em Chicago. <b>CLUBE MOMO. NOITE DE MICROFONE ABERTO.</b>`,o:()=>[{t:'Chicago, então',k:'bz',nv:1,go:'c0'}]};
+
+/* --- CHICAGO --- */
+S.c0={cap:'6. Conto piadas para salvar o mundo',v:'estrada',in:()=>cansa(2),h:'Entre Indiana e Illinois',t:()=>`O lago Michigan aparece como uma parede escura. Faz tanto frio que o jingle sai em câmera lenta.${ok().length<2?'\n\nNum posto de beira de estrada, uma silhueta espera ao lado de uma mochila. Quíron não consegue mandar mensagens de Íris, mas ainda sabe mandar gente.':''}`,o:()=>ok().length<2?[{t:'Ver quem veio',go:'ref'}]:[{t:'Ver o que há no caminho',go:()=>evento('c1')}]};
+S.ref={h:'Reforço',v:'estrada',t:()=>'Dois campistas tiraram no palitinho quem viria. Na verdade, os dois quiseram vir. Só cabe um.',x:()=>{const n=G.pool.filter(i=>!G.grupo.some(p=>p.id===i));if(!G.rf)G.rf=mist(n).slice(0,2);return''},o:()=>{if(!G.rf)G.rf=mist(G.pool.filter(i=>!G.grupo.some(p=>p.id===i))).slice(0,2);return G.rf.map(i=>({t:GENTE[i].n,s:`${DEUS[GENTE[i].d].n}. ${GENTE[i].sk[0]}: ${descC(GENTE[i])}. ${GENTE[i].b}`,k:'bz',fx:()=>{G.grupo=[...ok(),{id:i,e:0}];afin(i,1);G.rf=null},go:'c1'}))}};
+S.c1={h:'Conto piadas para salvar o mundo',v:'palco',t:()=>`O Clube Momo fica num porão. O segurança é uma estátua que revira os olhos. Nas paredes há retratos de deuses com bigodes desenhados à caneta.
+
+Momo, deus do deboche, está no balcão, de smoking, corrigindo o cardápio. Foi expulso do Olimpo por dizer a verdade com sarcasmo demais.
+
+"Semideuses", ele constata. "Botas erradas. Postura de quem perdeu uma discussão com uma van. E o cabelo..." Ele fecha os olhos. "Não. Tenho limites."
+
+${fala(2,0)}
+
+"Querem uma informação? Todo mundo quer. O preço é cinco minutos de palco. Façam rir a minha plateia."
+
+A plateia são duzentas máscaras de teatro nas cadeiras. Sem ninguém atrás.`,o:()=>[{t:'Dona Obólia está na chapelaria',s:'Loja',fx:()=>{G.ret='c1'},go:'loja'},{t:'Subir ao palco',k:'bz',fx:()=>{G.pi=0},go:'c2'}]};
+S.c2={h:'Primeira piada',m:'tensao',v:'palco',t:()=>`A luz quente bate no seu rosto. O microfone apita. Duzentas máscaras não piscam, porque não têm como.
+
+Você precisa abrir com alguma coisa.`,o:()=>[{t:'"Vim num caminhão de sorvete. Em dezembro. Estamos indo muito bem."',s:'Rir de si mesm[o|a]',fx:()=>{G.pi++;G.rs='Uma máscara, no fundo, faz "hm". Vinda de uma máscara, é uma ovação.'},go:'c3'},{t:'"Que plateia linda! Que casa maravilhosa!"',s:'Elogiar',fx:()=>{G.rs='Silêncio de cemitério. Uma máscara de tragédia fica mais trágica. Momo anota "bajulação" num caderninho.'},go:'c3'},{t:'"O Olimpo fechou. Pelo menos agora avisaram."',s:'Cutucar os deuses',a:'pre',d:14,ok:'c3x',no:'c3y'}]};
+S.c3x={m:'tensao',v:'palco',in:()=>{G.pi++;G.rs=''},t:()=>'Uma gargalhada seca estala na segunda fila. Depois outra. Momo ergue uma sobrancelha. "Essa eu teria dito melhor", ele murmura, com inveja.',o:()=>[{t:'Continuar',go:'c3'}]};
+S.c3y={m:'tensao',v:'palco',in:()=>{G.rs=''},t:()=>'Você esquece a palavra "avisaram" no meio da frase. O silêncio dura tanto que uma estátua tosse.',o:()=>[{t:'Continuar',go:'c3'}]};
+S.c3={h:'Segunda piada',m:'tensao',v:'palco',t:()=>`${G.rs||''}
+
+Uma máscara se levanta. "Meu filho escreve melhor", ela diz. "E ele é uma cadeira."
+
+Vaia da plateia. Você tem uma provocação para responder.`,o:()=>[{t:'"Ele está aqui? Porque alguém sentou no talento dele."',a:'ast',d:14,ok:'c4x',no:'c4y'},{t:'"É verdade. Ele me ajudou com o texto."',s:'Concordar e rir junto',fx:()=>{G.pi++;G.rs='A máscara fica confusa. Depois ri, uma risada enferrujada, de quem não usava aquilo há séculos.'},go:'c4'},{t:TENT.palco[G.def],s:`${DEF[G.def].n}. Ruína +1`,k:'fg',fx:()=>{ruina(1);G.pi++;G.rs='Funciona. A plateia ri. Mas ri <i>de</i> alguma coisa que você mostrou sem querer, e você não sabe bem o quê.'},go:'c4'}]};
+S.c4x={m:'tensao',v:'palco',in:()=>{G.pi++;G.rs=''},t:()=>'O porão vem abaixo. A máscara provocadora cai da cadeira. Do filho, na verdade.',o:()=>[{t:'Fechar o número',go:'c4'}]};
+S.c4y={m:'tensao',v:'palco',in:()=>{G.rs=''},t:()=>'Você fala rápido demais, e sai "sentou no talento da cadeira". Alguém atira um tomate. É de bronze.',o:()=>[{t:'Tentar salvar o final',go:'c4'}]};
+S.c4={h:'A última piada',m:'tensao',v:'palco',t:()=>`${G.rs||''}
+
+A luz fecha em você. Todo comediante sabe: a última tem que ser verdade.
+
+O que você conta?`,o:()=>[{t:'A noite em que você esperou alguém que não veio',s:'Dizer a verdade, e achar graça nela',a:'esp',d:13,ok:'c5b',no:'c5r'},{t:'A do ciclope e do dentista',s:'Piada segura. Todo mundo conhece',go:()=>G.pi>=2?'c5b':'c5r'},{t:'Passar o microfone para '+(ok()[0]?pr(ok()[0]):'Momo'),a:'pre',d:12,ok:'c5b',no:'c5r'}]};
+S.c5r={m:'tensao',v:'palco',in:()=>{if(G.pi>=2)G.fl.meia=1},t:()=>`${G.pi>=2?'Quase. Metade ri. A outra metade se ofende com quem riu.':'Nada. Nem a estátua.'}
+
+As máscaras se levantam todas ao mesmo tempo. Agora dá para ver que têm dentes.
+
+"Ah", diz Momo, puxando um banquinho para assistir. "Eu devia ter avisado. Elas são a crítica."`,o:()=>[{t:'Enfrentar a crítica',cb:'mascaras',go:'c5w'}]};
+S.c5w={v:'palco',in:()=>{G.fl.meia=0;ouro(18)},t:()=>`As máscaras caem, uma por uma, e, no chão, todas parecem estar sorrindo.
+
+Momo bate palmas. Três. "Pelo menos teve ritmo", concede. "E um final. Pouca gente tem um final." Ele empurra a bilheteria da noite na sua direção.`,o:()=>[{t:'"A informação. Você prometeu."',go:'c6'}]};
+S.c5b={v:'palco',in:()=>{G.fl.riu=1;todos(1);ouro(18);if(G.ru)ruina(-1)},t:()=>`Quando você termina, há um segundo de nada.
+
+Então a máscara mais triste da sala, uma tragédia de olhos caídos, ri. Um soluço, primeiro. Depois a sala inteira vai atrás, duzentas gargalhadas ocas, e até a estátua da porta mostra os dentes.
+
+Momo enxuga um olho e finge que é cisco.
+
+"Expulso há três mil anos", ele diz. "E a primeira coisa boa que ouço é de alguém com essas botas."`,o:()=>[{t:'"A informação. Você prometeu."',go:'c6'}]};
+S.c6={h:'A mulher da maçã',v:'palco',t:()=>`"Mesa do canto", diz Momo. "Ela esperou vocês a noite toda. Odeia admitir."
+
+A mulher de vestido vermelho descasca uma maçã dourada com uma faca de manteiga. Dois garçons já brigaram por causa dela, e ela nem se mexeu.
+
+"Vocês acharam que era eu", diz <b>Éris</b>, magoada de um jeito quase sincero. "Um casamento. <i>Um</i> casamento, há três mil anos, e viro a eterna 'não convidada'. Agora ouvi meu bordão numa profecia sobre outra pessoa. Isso é plágio."
+
+Ela corta uma fatia.
+
+"Eu causo discórdia. Discórdia precisa de gente que se conhece. Alguém está apagando os nomes de vocês. Sem nome não há briga. Sem briga eu fico <i>entediada</i>."`,o:()=>[{t:'"Então quem é?"',go:'c7'}]};
+S.c7={m:'tensao',v:'palco',t:()=>`"Pensem", diz Éris. "Quem repete tudo e não inventa nada? Quem está em toda festa e nunca foi chamada para nenhuma? Quando vocês cochicham no corredor, para quem acham que estão falando?"
+
+O clube ficou quieto demais.
+
+"<b>Feme</b>", ela diz, bem baixo. "A Fama. O Boato. A Voz. Tem mil ouvidos e uma casa de bronze no meio do mundo. Ouviu todos os deuses reclamarem todos os filhos, desde o começo. Guardou cada vez. Eles se calaram, e ela começou a tocar as gravações."
+
+Você pensa no seu símbolo, na fogueira. Na voz de quem anota um recado.
+
+"Então a minha reclamação foi falsa", você diz.
+
+Éris demora a responder, e isso é novo no rosto dela.
+
+"Isso você vai ter que perguntar a ela. Quer um conselho? Custa uma discórdia."`,o:()=>[{t:'Contar a ela uma mágoa verdadeira que você tem do grupo',s:'Uma pista. O laço sofre',fx:()=>{todos(-1);G.fl.con=1;dar('maca')},go:'c8'},{t:'Oferecer uma discórdia comigo mesm[o|a]',s:'Uma pista. Ruína +1',k:'fg',fx:()=>{ruina(1);G.fl.con=1;dar('maca')},go:'c8'},{t:'Propor que ela brigue com Momo, de graça',a:'pre',d:16,ok:()=>'c8g',no:'c8n'},{t:'Recusar. Já sabemos o bastante',fx:()=>todos(1),go:'c8n'}]};
+S.c8g={v:'palco',in:()=>{G.fl.con=1;dar('maca');todos(1)},t:()=>'"Momo disse que a sua maçã é banhada a ouro", você comenta. "Só por fora."\n\nHá um silêncio terrível. Éris se levanta bem devagar. "Você é uma criança muito desagradável", ela diz, com carinho verdadeiro, e deixa o miolo da maçã na sua mão antes de ir quebrar o bar.',o:()=>[{t:'Ouvir o conselho dela, gritado do balcão',go:'c8'}]};
+S.c8n={v:'palco',t:()=>'Éris dá de ombros e morde a maçã. "Como quiser. Digo só isto, porque me diverte: você vai chegar lá querendo uma vilã. Tomara que encontre uma."',o:()=>[{t:'Sair do clube',k:'bz',nv:1,go:'g0'}]};
+S.c8={v:'palco',t:()=>`"Não a chame pelo que ela faz", diz Éris. "Todo mundo a chama de boato, fofoca, fama. Ninguém, nunca, perguntou o que <i>ela</i> queria dizer. Ela só fala com a voz dos outros, porque ninguém quis ouvir a dela."
+
+Ela limpa a faca.
+
+"E tem mais alguém naquela linha. Alguém que dorme. Alguém que me dá medo, e eu sou a deusa do problema." Ela se levanta. "Ganhem. Ou percam de um jeito interessante."`,o:()=>[{t:'Sair do clube',k:'bz',nv:1,go:'g0'}]};
+
+/* --- A LANCHONETE --- */
+S.g0={cap:'7. O galo que não podia dormir',h:'Terceira noite',m:'tensao',v:'galo',in:()=>{cansa(2)},t:()=>`Iowa. Depois Nebraska. Depois só escuro.
+
+Você recita os nove nomes para não dormir. Jéssica. Tobias. Penélope. O menino do gibi, o... o...
+
+Você freia tão forte que a casquinha quase cai.
+
+"O menino", você diz. "O que veio comigo no ônibus. Como ele se chama?"
+
+${com(0,p=>`"Que menino?", pergunta ${p}, com delicadeza.`)}
+
+Você revira os bolsos, o painel, a cabeça. Leva um minuto inteiro. <b>Owen.</b> Owen. Você escreve no braço com caneta.
+
+À frente, a única luz em oitenta quilômetros: uma lanchonete 24 horas, com um galo de néon no telhado. O galo está acordado. Você tem certeza disso.`,o:()=>[{t:'Parar',go:'g1'}]};
+S.g1={h:'O galo que não podia dormir',v:'galo',in:()=>{dar('cafe',2)},t:()=>`O dono serve café antes de vocês pedirem. É um homem magro, de topete vermelho e as piores olheiras da história.
+
+"Alectrião", ele se apresenta. "Fui soldado de Ares. Uma noite, ele me pôs de guarda na porta de um encontro. <i>Avise quando o sol vier.</i> Eu cochilei." Ele serve mais café, com mão firme demais. "O sol viu tudo e contou para todo mundo. Ares me transformou em galo. Desde então aviso todo amanhecer. Três mil anos sem perder um."
+
+Ele olha para a janela.
+
+"Elas vêm hoje. Trinta, quarenta crocotas. Eu contei. A lanchonete aguenta até o amanhecer, se alguém ajudar a segurar a porta."
+
+Dona Obólia, na última cabine, ergue o copo de milk-shake.`,o:()=>[{t:'Descansar enquanto dá',s:'Recupera Vida, Fôlego e parte do Cansaço. Trata um ferimento',off:!!G.fl.g1,fx:()=>{G.fl.g1=1;trata();descansa()},go:'g2'},{t:'Loja da Dona Obólia',fx:()=>{G.ret='g1'},go:'loja'}]};
+S.g2={h:'A última hora calma',v:'galo',m:'fim',t:()=>`Fora, a neve. Dentro, o zumbido da geladeira de tortas. Ainda falta um pouco.
+
+Há conversas que só acontecem às três da manhã.`,o:()=>[...ok().map(p=>({t:'Sentar com '+pr(p),fx:()=>{G.fala=p.id;G.resp=GENTE[p.id].c2;afin(p.id,1)},go:'g3'})),{t:'Sentar no balcão com Alectrião',go:'g3a'}]};
+S.g3={v:'galo',m:'fim',t:()=>G.resp,o:()=>{const g=GENTE[G.fala],n=g.n.split(' ')[0];return[{t:'Ficar ali, sem pressa',fx:()=>{cansa(-1)},go:'g4'},g.novo&&af(G.fala)>=3&&{t:`Dizer a ${n} que, no fim disto, quer convidar para um sorvete`,s:'Um encontro, se o mundo deixar',k:'bz',fx:()=>{G.fl.par=G.fala;afin(G.fala,2)},go:'g3r'}]}};
+S.g3r={v:'galo',m:'fim',t:()=>{const g=GENTE[G.fala],n=g.n.split(' ')[0];return`${n} olha para Genoveva, lá fora, com a casquinha gigante coberta de neve.
+
+"A gente <i>mora</i> num caminhão de sorvete."
+
+"Eu quis dizer um que não toque."
+
+${n} ri, vira o rosto e, por cima da mesa de fórmica, encosta o mindinho no seu. Nenhum dos dois menciona o assunto. A geladeira de tortas, muito discreta, continua zumbindo.`},o:()=>[{t:'Ouvir os primeiros uivos',go:'g4'}]};
+S.g3a={v:'galo',m:'fim',in:()=>{G.fl.galo=1},t:()=>`"Sabe o que ninguém pergunta?", diz Alectrião. "Por que eu dormi. Eu estava com sono. Só isso. Fazia três dias que eu não dormia, porque ele tinha se esquecido de mandar outro guarda."
+
+Ele alinha os saleiros.
+
+"Três mil anos pagando por um cochilo. E o pior é que nem sinto raiva. Só sono."`,o:()=>[{t:'"Hoje a gente fica de guarda. Dorme."',s:'Ele não vai poder ajudar na luta',k:'bz',fx:()=>{G.fl.dormiu=1;todos(1);dar('pena');if(G.ru)ruina(-1)},go:'g4'},{t:'"Hoje a gente precisa de você acordado."',s:'Ele luta ao seu lado',fx:()=>{G.fl.meia=1;dar('pena')},go:'g4'}]};
+S.g4={h:'Elas têm todas as vozes',m:'tensao',v:'galo',t:()=>`${G.fl.dormiu?'Alectrião dorme no banco de trás, com o avental por cima, a boca aberta. Ronca como uma dobradiça. Ninguém tem coragem de falar alto.\n\n':''}Os uivos param todos ao mesmo tempo. Então elas começam a falar.
+
+<i>"{n}? Abre, está frio."</i>
+
+<i>"{n}, sou eu, o Owen. Lembrei meu nome. Vem ver."</i>
+
+<i>"{n}, você deixou a gente ir sozinho?"</i>
+
+São dezenas de olhos na neve. Alguém do grupo olha para você e hesita. "Como é mesmo..." Para. Empalidece. "Eu sei o seu nome. Eu <i>sei</i> o seu nome."
+
+Está acontecendo com você.`,o:()=>[{t:'Dizer seu nome em voz alta e mandar todos repetirem',a:'pre',d:14,ok:'g5a',no:'g5b'},{t:'Tampar os ouvidos do grupo com cera de vela',a:'ast',d:14,ok:'g5a',no:'g5b'},{t:'Barricar a porta com o freezer',a:'for',d:14,ok:'g5a',no:'g5b'},{t:TENT.galo[G.def],s:`${DEF[G.def].n}. Ruína +1`,k:'fg',fx:()=>{ruina(1);G.fl.meia=1},go:'g5b'}]};
+S.g5a={m:'tensao',v:'galo',in:()=>{G.fl.meia=1;todos(1)},t:()=>`Funciona. Não para sempre, mas funciona. {n}, dizem eles, como quem segura uma corda. {n}. {n}.
+
+A vidraça explode. Vocês já estavam prontos.`,o:()=>[{t:'Segurar até o amanhecer',cb:'alcateia',go:'g6'}]};
+S.g5b={m:'tensao',v:'galo',in:()=>{machuca(6)},t:()=>`A vidraça explode antes que vocês terminem. Vidro, neve e dentes entram juntos, todos falando ao mesmo tempo com vozes de casa.`,o:()=>[{t:'Segurar até o amanhecer',cb:'alcateia',go:'g6'}]};
+S.g6={h:'Bom dia, Nebraska',v:'manha',in:()=>{G.fl.meia=0;ouro(20);if(!G.inv.pena)dar('pena');descansa()},t:()=>`${G.fl.dormiu?`São sete e doze, e o sol está nascendo. Ninguém avisou.
+
+Alectrião acorda num pulo, olha para o relógio, olha para a janela, e o rosto dele desaba. Então ele percebe: o sol nasceu assim mesmo. Ninguém morreu. Ninguém gritou.
+
+"Nasceu sozinho", ele diz.
+
+"Nasceu", você confirma.
+
+Ele ri até chorar. Depois faz panquecas para todo mundo. São terríveis. Ele nunca tinha dormido o bastante para saber.`:`Às sete e doze, Alectrião sobe no telhado, enche o peito e canta. As últimas crocotas viram pó com o primeiro raio.
+
+"Três mil anos", ele diz, descendo, com vidro no topete. "Primeira vez que alguém ficou de guarda <i>comigo</i>."`}
+
+Ele prende uma pena vermelha no seu casaco e aponta para o sul.
+
+"Lebanon fica a duas horas. A casa não tem porta. Entrar é fácil. Ela só fecha quando alguém tenta sair levando o próprio nome."`,o:()=>[{t:'Ir até o fim',k:'bz',nv:1,go:'k0'}]};
+
+/* --- KANSAS --- */
+S.k0={cap:'8. A casa que ouve',h:'O centro exato de tudo',m:'tensao',v:'casa',t:()=>`Em Lebanon, Kansas, há uma placa que marca o centro geográfico do país. Há também uma capelinha, uma mesa de piquenique e muita neve.
+
+E, para quem tem sangue de deus, uma central telefônica de bronze do tamanho de uma catedral, com mil batentes e nenhuma porta. Fios saem dela para todos os lados e somem no céu.
+
+Genoveva para sozinha. Desliga o motor. E, pela primeira vez desde que saiu da oficina, o jingle se cala.
+
+${fala(3,0)}
+
+${fala(3,1)}
+
+Ninguém faz piada nenhuma depois disso.`,o:()=>[{t:'Dona Obólia está encostada na placa',s:'Última loja',fx:()=>{G.ret='k0'},go:'loja'},{t:'Entrar',k:'bz',go:'k1'}]};
+S.k1={h:'A casa que ouve',m:'tensao',v:'casa',t:()=>`Dentro, é como estar no ouvido de alguém.
+
+As paredes de bronze zumbem com tudo o que se diz no mundo, agora, ao mesmo tempo. Uma briga em Lima. Um parto em Osaka. Alguém ensaiando um pedido de desculpas no espelho.
+
+Três corredores. No primeiro, há vozes de gente viva. No segundo, vozes de deuses. O terceiro está em silêncio.`,o:()=>[{t:'O corredor dos vivos',go:'k2v'},{t:'O corredor dos deuses',go:'k2d'},{t:'O corredor em silêncio',go:'k2s'}]};
+S.k2v={m:'tensao',v:'casa',t:()=>`Você ouve a sua casa.
+
+A cozinha. O rádio baixinho. A voz de quem criou você, falando ao telefone com alguém: <i>"Não, ainda não ligou. Não, não é nada. Deixei a luz da varanda acesa, só isso."</i>
+
+É agora. Está acontecendo agora. A luz está acesa agora.
+
+Dá para ficar ali para sempre. É exatamente para isso que o corredor serve.`,o:()=>[{t:'Dizer "já volto" para a parede e seguir',a:'esp',d:14,ok:'k3a',no:'k3b'},{t:'Pedir que alguém puxe você pela mão',a:'pre',d:12,b:ok().length?0:-4,ok:'k3a',no:'k3b'}]};
+S.k2d={m:'tensao',v:'casa',in:()=>{G.fl.deuses=1},t:()=>`São mil trovões, mil risos, mil ordens. Você entende: é o arquivo. Cada reclamação já feita. <i>Este é meu. Esta é minha.</i> Três mil anos de pais e mães dizendo a mesma frase com orgulho, com pressa, com vergonha.
+
+Uma prateleira é nova. São as deste inverno. E, ao lado de cada gravação, há uma pena com um nome.
+
+Falta uma pena no lugar com a etiqueta OWEN. No lugar com a sua etiqueta, a tinta ainda está molhada.`,o:()=>[{t:'Procurar a gravação original de {Pai}',a:'ast',d:15,ok:'k3d',no:'k3b'},{t:'Não tocar em nada e seguir',go:'k3a'}]};
+S.k2s={m:'tensao',v:'casa',in:()=>{G.fl.sil=1},t:()=>`O corredor em silêncio é o único com marcas de uso. O chão está gasto por um único par de pés.
+
+Nas paredes, há convites. Milhares, em pedra, papiro, papel, cartolina. Casamentos, coroações, aniversários de criança. Ela sabia de todos. Copiou cada um à mão, inteirinho.
+
+Em todos, o espaço do nome está em branco.`,o:()=>[{t:'Guardar um dos convites',s:'Pode importar',k:'bz',fx:()=>{G.fl.conv=1;nota('Você leva um convite em branco')},go:'k3a'},{t:'Queimar tudo. Ela merece',s:'Ruína +1, ela enfraquece',k:'fg',fx:()=>{ruina(1);G.fl.enfraq=(G.fl.enfraq||0)+1},go:'k3b'}]};
+S.k3a={m:'tensao',v:'casa',in:()=>todos(1),t:()=>`Vocês avançam. O zumbido vira um pulso, como se a casa tivesse coração.
+
+No salão central, há uma mesa telefônica do tamanho de uma parede. Diante dela, uma mulher de bronze com oito braços liga e desliga cabos.
+
+"Central", diz ela, sem se virar. "Todos os nossos deuses estão ocupados. Aguarde na linha. Sua permanência é obrigatória."`,o:()=>[{t:'Passar por ela',cb:'telefonista',go:'k4'},{t:'Fingir ser uma ligação',a:'ast',d:17,ok:'k3x',no:'k3y'}]};
+S.k3b={m:'tensao',v:'casa',in:()=>{G.br=Math.max(2,G.br-3);machuca(6);cansa(1)},t:()=>`A casa puxa. Quando você consegue sair do corredor, não sabe quanto tempo passou, e falta alguma coisa na sua cabeça. Uma música que você gostava. O nome de uma rua.
+
+No salão central, uma mulher de bronze com oito braços liga e desliga cabos.
+
+"Central", diz ela. "Vocês estão sendo transferidos."`,o:()=>[{t:'Lutar',cb:'telefonista',go:'k4'}]};
+S.k3d={m:'fim',v:'casa',in:()=>{G.fl.grav=1;if(G.ru)ruina(-1)},t:()=>`Atrás da gravação falsa, mais fundo, coberta de pó, há uma outra. Com a data do dia em que você nasceu.
+
+Você hesita. Depois encosta o ouvido.
+
+Primeiro, um choro de bebê. Depois uma voz enorme tentando ser pequena:
+
+<i>"${DEUS[G.deus].sus}"</i>
+
+Só isso. Nove segundos. Você ouve três vezes.
+
+Feme não inventou nada. Ela só repetiu, alto demais, o que alguém tinha dito baixinho.`,o:()=>[{t:'Enxugar o rosto e seguir',go:'k3a'}]};
+S.k3x={m:'tensao',v:'casa',in:()=>{todos(1);G.fl.passou=1},t:()=>`Você tampa o nariz. "Ligação a cobrar", anuncia. "De {n}, para a dona da casa. Assunto: ela sabe."
+
+A telefonista processa isso por um longo momento. Um cabo estala. Uma passagem se abre.
+
+"Completando", diz ela. E, mais baixo, com uma voz quase de gente: "Ninguém nunca liga para ela."`,o:()=>[{t:'Atravessar',go:'k4'}]};
+S.k3y={m:'tensao',v:'casa',in:()=>machuca(5),t:()=>'"Este número", diz a telefonista, girando a cabeça trezentos e sessenta graus, "não existe."',o:()=>[{t:'Lutar',cb:'telefonista',go:'k4'}]};
+S.k4={h:'Antes da última sala',m:'fim',v:'casa',in:()=>{descansa();trata();dar('ambrosia');dar('nectar')},t:()=>`Há um último batente. Do lado de cá, alguém deixou um banco. Vocês sentam. Ninguém combinou.
+
+${com(0,p=>`${p} divide o que resta da comida. `)}${com(1,p=>`${p} conta os curativos e desiste de contar.`)}
+
+Você olha para o braço. A caneta está quase apagada, mas dá para ler. OWEN. Embaixo, sem que você se lembre de ter escrito, outra pessoa escreveu, com letra torta: <b>{n}</b>.
+
+"Para o caso de precisar", ${ok()[0]?'diz '+pr(ok()[0]):'você lê em voz alta'}.`,o:()=>[{t:'Entrar',k:'bz',go:'k5'}]};
+S.k5={cap:'9. O que ela queria dizer',h:'Feme',m:'tensao',v:'casa',t:()=>`A sala é redonda e não tem teto. No meio, sobre um chão coberto de penas, está ela.
+
+Tem asas feitas de olhos, ouvidos e bocas, e um rosto comum. O rosto de alguém que você teria visto numa fila e esquecido.
+
+"{n}", diz ela. Com a sua voz. Depois com a de Quíron. Depois com a de quem criou você. "Desculpe. Não tenho uma minha."
+
+Ela segura uma pena. É a de Owen.
+
+"Eles juraram", ela diz, e é a voz de um menino que você nunca conheceu, jurando pelo rio. "Juraram reclamar todos os filhos. Depois fecharam a porta e foram dormir. Sabe quantas crianças estavam olhando para o fogo naquela noite? Eu sabia. Eu ouço todas. Então eu respondi."
+
+"E tirou os nomes delas."
+
+As bocas nas asas se calam, uma a uma.
+
+"Isso não era para acontecer", diz Feme.`,o:()=>[{t:'"Então por que não parou?"',go:'k6'}]};
+S.k6={m:'tensao',v:'casa',t:()=>`O chão respira. As penas sobem um dedo e tornam a cair.
+
+"Porque há alguém embaixo", ela sussurra, e agora é medo, com a voz de todo mundo que já teve medo. "Alguém que dorme. Ela ouviu também. Ela disse: <i>um nome chamado é um nome solto. Traga-os para mim, e deixo a sua casa de pé.</i> Se eu parar, ela me engole. Se eu continuar..."
+
+Ela olha para a pena de Owen.
+
+"Eu só queria que ninguém ficasse sem resposta. Agora são duzentos nomes, e ela quer todos até o sol se pôr. E o seu, {n}, é o último."
+
+As asas se abrem. Não há raiva no rosto dela. É pior assim.
+
+"Não torne isto mais triste."`,o:()=>[G.fl.grav&&{t:'"Eu ouvi a gravação de verdade. Você guardou com cuidado."',s:'Ela vacila',k:'bz',fx:()=>{G.fl.enfraq=(G.fl.enfraq||0)+2;G.fl.elo=1},go:'k7'},{t:'"Feme. O que <i>você</i> quer dizer?"',a:'pre',d:G.fl.con?13:17,ok:'k6a',no:'k6b'},{t:'"Me dá a pena do Owen."',a:'for',d:15,ok:'k6c',no:'k6b'},{t:TENT.casa[G.def],s:`${DEF[G.def].n}. Ruína +1`,k:'fg',fx:()=>{ruina(1);G.fl.enfraq=(G.fl.enfraq||0)+2},go:'k7'},{t:'Erguer a arma',go:'k7'}]};
+S.k6a={m:'tensao',v:'casa',in:()=>{G.fl.elo=1;G.fl.enfraq=(G.fl.enfraq||0)+2},t:()=>`Todas as bocas se abrem ao mesmo tempo. Nenhuma sabe responder.
+
+"Eu...", ela começa, com uma voz rouca, pequena, que ninguém no mundo jamais ouviu. É a dela. Ela leva a mão à garganta, assustada.
+
+O chão se sacode. <i>Traga</i>, diz a voz que dorme. E Feme, chorando, obedece.`,o:()=>[{t:'Lutar por ela também',go:'k7'}]};
+S.k6b={m:'tensao',v:'casa',in:()=>machuca(6),t:()=>'"Não me pergunte isso", ela diz, com mil vozes, e o som joga você contra o bronze. "Ninguém nunca me perguntou isso. É tarde para começar."',o:()=>[{t:'Levantar',go:'k7'}]};
+S.k6c={m:'tensao',v:'casa',in:()=>{G.fl.penaO=1;G.fl.enfraq=(G.fl.enfraq||0)+1},t:()=>'Você atravessa a sala num fôlego só e arranca a pena da mão dela. Ela é leve. Pesa como um menino de onze anos subindo uma colina na neve, segurando a sua mão.\n\nFeme olha para os dedos vazios. "Está bem", diz, baixinho. "Está bem."',o:()=>[{t:'Agora',go:'k7'}]};
+S.k7={h:'A Voz',m:'final',v:'casa',t:()=>`O vento sobe com duzentos nomes dentro.
+
+${com(0,p=>`${p} se põe à sua direita. `)}${com(1,p=>`${p}, à esquerda. `)}Ninguém diz nada. Não é preciso.
+
+Lá fora, o sol começa a descer.`,o:()=>[{t:'Lutar',k:'bz',cb:'feme',go:'k8'}]};
+S.k8={h:'E a última porta se abre com teu nome',m:'fim',v:'casa',in:()=>{G.pistas=['recibo','fitak','maca','pena'].filter(i=>G.inv[i]).length},t:()=>`Feme cai de joelhos entre as penas. As asas estão rasgadas, e pelos rasgos saem sussurros, como areia.
+
+O chão se abre no meio da sala. Não é um buraco. É uma boca, dormindo.
+
+"Ela vem buscar", diz Feme. "Alguém tem que fechar. Esta casa só tem uma porta, {n}, e ela é feita de nome. Sempre foi. Eu daria o meu, mas não tenho nenhum que alguém já tenha dito com carinho."
+
+Duzentos nomes giram no ar sobre a sua cabeça. Você ouve o de Owen. Ouve o seu.
+
+A profecia termina aqui. O resto é escolha.`,
+ o:()=>[{t:'Acabar com Feme e usar a força dela para fechar a porta',s:'Ela deixa de existir',go:'fd'},{t:'Fechar a porta com o seu próprio nome',s:'Escolha sem volta: ninguém se lembrará de você',k:'fg',go:'fn'},{t:'Convidar Feme',s:`${G.fl.conv?'Você tem um convite em branco. ':''}${G.pistas} de 4 pistas reunidas`,a:'pre',d:20,b:G.pistas+(G.fl.conv?3:0)+(G.fl.elo?3:0)-Math.max(0,G.ru-2),ok:'fc',no:'fcn',k:'bz'},G.ru>=4&&{t:'Tomar o lugar dela',s:`${DEF[G.def].n} venceu. Escolha sem volta`,k:'fg',go:'fv'}]};
+S.fcn={m:'fim',v:'casa',in:()=>machuca(8),t:()=>`"Vem com a gente", você diz.
+
+Ela quer. Dá para ver que quer. Mas três mil anos são muito tempo, e o chão é muito perto.
+
+"Obrigada por ter dito", ela responde. E a boca no chão começa a se abrir de vez. Não há mais tempo para convencer ninguém.`,o:()=>[{t:'Acabar com Feme e fechar a porta com a força dela',go:'fd'},{t:'Fechar a porta com o seu próprio nome',s:'Escolha sem volta',k:'fg',go:'fn'}]};
+
+/* --- FINAIS --- */
+const fecho=k=>{META.finais[k]=1;G.fl.fim=k;salvaMeta()};
+S.fd={h:'O silêncio depois',m:'fim',v:'casa',in:()=>fecho('derrota'),t:()=>`É um golpe só. Ela não se defende.
+
+As asas se desfazem, e cada olho, cada ouvido, cada boca se fecha com um suspiro. A força de tudo o que já foi dito desce pelo chão como uma tampa. A voz que dorme rosna, se vira e se cala.
+
+Os nomes partem. Duzentas luzes saem pelos mil batentes, para o leste, para casa.
+
+E então vem o silêncio. Um silêncio que nunca existiu antes. Ninguém no mundo, por um minuto inteiro, ouviu falar de ninguém.
+
+Você pega uma pena do chão. Está em branco. Você queria ter perguntado qual era.`,o:()=>[{t:'Voltar para casa',k:'bz',go:'ep'}]};
+S.fn={h:'Ninguém',m:'fim',v:'casa',in:()=>fecho('nome'),t:()=>`Você diz seu nome em voz alta. Inteiro. Devagar, para sentir cada pedaço: quem o escolheu, quem o gritou da janela na hora do jantar, quem o escreveu no seu braço com letra torta.
+
+Depois você o solta.
+
+Ele cai no escuro como uma chave. E a porta, a única porta da casa, se fecha.
+
+Duzentas luzes sobem. Feme olha para você, com a mão na boca. "Eu ouvi", diz, na voz rouca que é só dela. "Eu ouvi, e vou guardar. Um dia, quando ela estiver longe, eu sopro de volta."
+
+${com(0,p=>`${p} pisca, no meio da sala, como quem acorda. "Com licença", diz. "A gente se conhece?"`)}
+
+"Ainda não", você responde.`,o:()=>[{t:'Voltar para casa',k:'bz',go:'ep'}]};
+S.fc={h:'A porta aberta',m:'fim',v:'casa',in:()=>fecho('convite'),t:()=>`Você ${G.fl.conv?'tira do bolso o convite em branco. Pega a caneta. No espaço vazio, escreve <b>FEME</b>.':'arranca um pedaço do mapa, pega a caneta e escreve <b>FEME</b>.'}
+
+"Hoje à noite", você diz. "Tem uma fogueira. A música é ruim, e alguém sempre queima o marshmallow. Você está convidada."
+
+Ela lê. Lê de novo. Todas as bocas das asas tentam falar, e ela as cala com um gesto.
+
+"Eu gostaria muito", diz Feme. Com a voz dela.
+
+E é isso que fecha a porta. Não é força, não é sacrifício. É um nome dito com carinho, pela primeira vez em três mil anos, pesado como uma âncora. Ele cai no escuro, e o escuro não consegue engoli-lo. A voz que dorme se vira para o outro lado.
+
+Duzentas luzes sobem pelos batentes, e Feme as solta uma por uma, chamando cada criança pelo nome certo.`,o:()=>[{t:'Voltar para casa. Os quatro',k:'bz',go:'ep'}]};
+S.fv={h:'A nova Voz',m:'final',v:'casa',in:()=>fecho('voz'),t:()=>`"Sai", você diz a Feme. E ela, que só sabe repetir, repete: "Sai", e sai.
+
+As asas procuram suas costas como se já conhecessem o caminho. Primeiro vêm os ouvidos. Depois os olhos. Você escuta o mundo inteiro, e o mundo inteiro, enfim, escuta você.
+
+Você fecha a porta com uma palavra. Devolve os nomes com outra. É fácil. É tudo tão fácil.
+
+${com(0,p=>`"${esc(G.nome)}", chama ${p}, com a voz quebrada. "Vem para casa."`)}
+
+Você sorri. Com a voz ${ok()[0]?'de '+pr(ok()[0]):'de Quíron'}, sem nenhuma falha, você responde:
+
+"Vem para casa."
+
+E eles vão embora chorando, sem saber qual dos dois falou.`,o:()=>[{t:'Escutar',k:'bz',go:'epv'}]};
+S.epv={cap:'Epílogo',h:'Todas as fogueiras',m:'fim',v:'casa',t:()=>`Às vezes, tarde da noite, um menino chamado Owen acorda no chalé 11 com a certeza de que alguém disse o nome dele.
+
+Ele não tem medo. A voz é gentil. Ela parece alguém que uma vez o carregou na neve.
+
+"Boa noite", ele diz para o escuro.
+
+E o escuro, que ouve tudo, repete.`,x:resumo,o:()=>[{t:'Voltar ao início',k:'bz',fx:encerra}]};
+function resumo(){return`<div class="car"><h3>${esc(G.nome)}</h3><p>${G.g==='f'?'Filha':'Filho'} de ${DEUS[G.deus].n}, nível ${G.nv}. ${G.st.l} batalhas, ${G.st.t} testes, Ruína ${G.ru}${G.fio?'. Olhou o fio de perto e voltou':''}.</p><p class="s">${Object.keys(META.finais).length} de 5 finais descobertos.</p></div>`}
+function encerra(){SLOTS[G.slot]=null;Mem.gravar('avnc_saves',SLOTS);G=null;setTimeout(titulo)}
+S.ep={cap:'Epílogo',h:'Ninguém vai contar esta história',m:'fim',v:'fogo',t:()=>{const k=G.fl.fim,foi=G.grupo.filter(p=>p.e>1);return`Genoveva sobe a colina de madrugada, com um farol só. O jingle voltou. Ninguém reclama.
+
+${k==='nome'?'Ninguém sabe quem você é. Quíron lhe oferece um cobertor, um chocolate quente e a gentileza que oferece a todo mundo que chega. Você se senta perto do fogo.\n\nUm menino de onze anos se senta ao seu lado. Ele olha para você por muito tempo. Depois se abaixa e escreve na neve, com o dedo, devagar:\n\n<b>{n}</b>\n\n"Eu não sei o que isso quer dizer", diz Owen. "Mas acordei com vontade de escrever."':`Owen está na varanda. Quando vê você, desce os degraus de dois em dois e para, de repente tímido.
+
+"Owen", ele diz, apontando para si mesmo. Como quem mostra um brinquedo novo. "Owen. Owen!"
+
+"Prazer", você responde. "{n}."`}
+
+${k==='convite'?'Na última fileira da fogueira, uma mulher de rosto comum segura um marshmallow queimado como se fosse uma joia. Todos têm a impressão de que alguém a convidou.\n\n':''}${ok().map(p=>gt(p).fim).join('\n\n')}
+
+${foi.length?`${foi.map(pr).join(' e ')} ${foi.length>1?'acenam':'acena'} da janela da enfermaria e ${foi.length>1?'exigem':'exige'} ouvir tudo, desde o começo.\n\n`:''}${G.fl.par&&ok().some(p=>p.id===G.fl.par)?`${GENTE[G.fl.par].n.split(' ')[0]} aparece com duas casquinhas, em pleno dezembro. "Não toca nenhuma música", garante. ${k==='nome'?'"Desculpe, eu nem sei por que comprei duas."':'Vocês tremem de frio até a última mordida.'}\n\n`:''}De manhã, a história já começa a sumir. Quíron se lembra de que houve <i>alguma coisa</i>. O conselho anota "inverno tranquilo". É o preço: uma aventura inteira sobre nomes, e nenhum boato para levá-la adiante.
+
+Então há um clarão sobre o lago, uma biga em chamas despenca do céu e meio acampamento corre para ver quem chegou.
+
+Você fica sentad[o|a]. Come seu café. Isso já é a história de outra pessoa.`},x:resumo,o:()=>[{t:'Voltar ao início',k:'bz',fx:encerra}]};
+
+/* --- O FIO E A MORTE --- */
+S.fio={h:'O fio',m:'fim',v:'fio',in:()=>{G.fio=1;Som.e('fio')},t:()=>`O barulho some primeiro. Depois a dor.
+
+Três velhas estão sentadas à beira de uma estrada, tricotando. A do meio estica um fio azul entre os dedos. A da esquerda abre a tesoura.
+
+"Este é curto", diz ela. Não é crueldade. É medida.
+
+Você sabe de quem é o fio. Dá para sentir o puxão no peito.
+
+De muito longe, alguém grita o seu nome e não para de gritar.
+
+"Só se olha para isto uma vez", avisa a terceira, sem erguer os olhos. "Quem volta, volta faltando um pedaço. Na próxima, não haverá pergunta."`,
+ o:()=>[ok().length&&{t:'Escutar quem está gritando',s:`${pr(ok()[0])} dá tudo para trazer você de volta e precisa deixar a missão`,k:'bz',fx:()=>{const p=ok()[0];p.e=2;G.fl.saiu=1;afin(p.id,2);G.fer.shift();G.hp=Math.ceil(hpM()*.7);G.cb.log=[`${pr(p)} segura seu rosto com as duas mãos, com a última ambrosia e a última força que tinha. <b>Você respira.</b> ${pr(p)} desmaia ao seu lado, e Bartô, vindo não se sabe de onde, leva embora quem salvou você.`]},go:'@cb'},{t:'Dar um nó no fio com as próprias mãos',s:'Perde 8 de Vida máxima para sempre. Cura os ferimentos',fx:()=>{G.mx+=8;G.fer=[];G.hp=Math.ceil(hpM()*.7);G.cb.log=['O fio corta seus dedos, mas o nó segura. <b>Você volta.</b> Há uma linha branca no seu pulso que não estava lá, e ela nunca mais vai sair.']},go:'@cb'},{t:'Soltar',s:'Escolha fatal. A história termina aqui',k:'fg',go:'morte'}].filter(Boolean)};
+const OBJ={espada:'Punho de espada',lanca:'Ponta de lança',arco:'Corda de arco',adagas:'Adaga',cajado:'Lasca de cajado',martelo:'Cabo de martelo',leque:'Leque',livro:'Página'};
+S.morte={cap:'O fio',h:'Aqui o fio acaba',m:'fim',v:'fio',in:()=>{Som.e('morte');fecho('morte');const L=['no prólogo','no prólogo','em Ohio','em Indiana','em Chicago','em Nebraska','em Lebanon, Kansas'][G.nv]||'na estrada',d=DEUS[G.deus]?.n;META.caidos.push({n:G.nome,d:(G.g==='f'?'filha':'filho')+' de '+(d||'ninguém ainda'),c:'Caiu '+L+'.'});if(d){META.reliquias.push({n:G.nome,o:OBJ[G.arma.id],a:DEUS[G.deus].a,r:Math.min(2,Math.ceil(G.ru/3)),c:`${G.g==='f'?'Filha':'Filho'} de ${d}. Caiu ${L}.`});META.reliquias=META.reliquias.slice(-5)}salvaMeta();G.cb=null},
+ t:()=>`A tesoura faz um som pequeno.
+
+No acampamento, na noite seguinte, eles queimam uma mortalha ${G.deus?`com o símbolo de {Pai}`:'sem símbolo nenhum'}. Ninguém consegue terminar o discurso. Um menino de onze anos, que não sabe mais o próprio nome, coloca um gibi no fogo.
+
+${G.deus?`Quíron guarda ${G.g==='f'?'dela':'dele'} o que sobrou: <b>${OBJ[G.arma.id]}</b>. Ele o põe sobre a mesa de pedra e espera.\n\nAlguém virá. Sempre vem alguém. E talvez leve isto consigo.`:'Quíron acende uma vela a mais. Ele faz isso há três mil anos e ainda não se acostumou.'}`,x:resumo0,o:()=>[{t:'Voltar ao início',k:'bz',fx:encerra}]};
+function resumo0(){return G.deus?resumo():''}
+
+/* --- partida --- */
+document.documentElement.style.setProperty('--fs',META.fs+'px');
+const inicia=d=>{if(d&&d.G&&(S[d.G.cena]||d.G.cb)){G=d.G;mostra()}else titulo()};
+window.claude?.hot?.snapshot?.(()=>({G}));
+if(window.claude?.hot?.ready)window.claude.hot.ready(inicia);else inicia(window.claude?.hot?.data);
+</script>
+</body>
+</html>
